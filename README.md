@@ -1,43 +1,86 @@
-﻿# AgenteComparadorDeOfertas
+﻿# AgenteComparadorDeOfertas · AI flight-offer comparison agent
 
-Agente de IA que recibe una petición en lenguaje natural, consulta tres agencias
-simuladas, compara sus ofertas y recomienda la mejor. Se despliega en Azure Container Apps.
+An AI agent that takes a travel request in natural language, queries three simulated travel agencies in parallel, compares their offers and recommends the best one, explaining why. The language model decides what to do and writes the answer; plain Python searches, converts prices, filters and **checks that the recommendation really is the best offer**.
 
-## Documentación
+> *"I want to fly from Madrid to Rome from 10 to 14 March 2027, two people, 500 euros max."*
+> → The agent asks the three agencies, converts every price to a total in euros, keeps the offers within budget and recommends the cheapest one, naming the agency, airline, schedule and price. Follow-up questions such as *"Does the second one include luggage?"* work within the same conversation.
 
-- `docs/00_guia_de_lo_realizado.md`: qué está hecho, paso a paso, y qué falta.
-- `docs/01_agencias_simuladas.md`: memoria de las agencias simuladas.
-- `docs/02_evaluacion_y_correcciones.md`: evaluación del agente, elección del modelo y correcciones.
-- `docs/03_orquestacion.md`: cómo se orquestan las APIs a nivel de código.
-- `docs/04_despliegue_en_azure.md`: despliegue en Azure Container Apps con Terraform.
+Full documentation (in Spanish) is in [`docs/`](docs/).
 
-## Estructura
+## Architecture
 
-| Carpeta | Contenido | Estado |
-|---|---|---|
-| `agencias/viajaya`, `agencias/travelplus`, `agencias/mundotour` | APIs FastAPI de las agencias simuladas: `GET /ofertas`, `GET /ofertas/{id}`, `GET /health` | Hecho |
-| `agente/app` | API del agente: `POST /chat`, `GET /health`, bucle del agente, herramientas, normalización, prompts | Hecho |
-| `agente/tests` | Tests del agente (normalización, búsqueda, endpoint con el modelo simulado) | Hecho |
-| `agente/evaluacion` | Preguntas de prueba y script de evaluación | Hecho |
-| `infra` | Terraform de la infraestructura en Azure y script para construir las imágenes | Hecho (desplegado) |
-| `interfaz` | Interfaz de chat en Streamlit para probar el agente | Hecho |
+![Architecture](docs/img/arquitectura.png)
 
-## Estructura de cada API
+- **Three simulated agencies** (ViajaYa, TravelPlus, MundoTour): independent FastAPI services, each with its own response format: total price in EUR, USD per person in English, or euro cents with `dd/mm/yyyy` dates. The agent has to normalise them before comparing.
+- **The agent** (FastAPI, `POST /chat`): a hand-written agent loop over the Azure OpenAI Responses API with function calling and Structured Outputs. No agent framework: with two tools, an explicit loop is easier to read, test and debug.
+- **Azure**: four Azure Container Apps (only the agent is reachable from the internet), Azure Container Registry, Application Insights, all provisioned with Terraform and deployed by an Azure DevOps pipeline.
+
+## Design decisions
+
+| Decision | Why |
+| --- | --- |
+| **The model decides, the code calculates** | Prices, currency conversion, budget filters and sorting are done in Python, so they are exact and testable. The model only chooses tools and writes the reply. |
+| **Recommendation verification** | The model declares its criterion (cheapest, cheapest direct flight…). The code computes the best offer under that criterion from all valid offers and returns `es_la_mejor` plus the price difference. Every recommendation can be checked. |
+| **Invented offers are discarded** | Only offers that actually came from an agency can be returned; prices always come from the agencies, never from the model's text. |
+| **Short references instead of long ids** | The model was copying long, almost identical ids wrongly. It now sees short references (`VY-3fa9c1`) that the code maps back to real ids. |
+| **Stateless server** | The client sends the conversation history, and offer ids encode the search itself. The system behaves the same with one or several replicas and after restarts. |
+| **Fault tolerance** | The three agencies are queried in parallel with timeouts and one retry. If one fails, the agent carries on with the others and says so. |
+| **Deterministic simulated market** | The same search always returns the same offers, so tests and evaluations are reproducible. |
+
+## Evaluation
+
+Unit tests check the code with a mocked model; the **evaluation checks the decisions of the real model**. 49 test conversations cover 23 behaviours in five groups: recommendations, follow-up questions, missing data, out-of-scope requests and prompt injection, and robustness (an agency down, typos, informal language).
+
+| | Result |
+| --- | --- |
+| Model selection (same prompt) | gpt-4.1-mini **66 %** vs gpt-5-mini **87 %**. gpt-5-mini was chosen: more accurate, cheaper and faster |
+| After diagnosing failures and fixing code and prompt | **98 %** (48/49); best offer recommended in 24/24 cases |
+| Cost of a full evaluation run | ~0.14 USD |
+| Cost per conversation in Azure | ~0.003 USD (measured in Application Insights) |
+
+The evaluation runs as a pipeline stage: **if the agent scores below 90 %, it is not deployed**. The full story — failures found, wrong first hypotheses and fixes — is in [`docs/02_evaluacion_y_correcciones.md`](docs/02_evaluacion_y_correcciones.md).
+
+## Deployment and operations
+
+- **Terraform** (`infra/terraform`): 17 resources, remote state with locking and versioning.
+- **Container Apps** scaling to zero; agencies with internal ingress only; images pulled with a managed identity (AcrPull), no passwords.
+- **Azure DevOps pipeline** (`azure-pipelines.yml`): Changes → Test (ruff + pytest) → Build → Evaluate (≥ 90 %) → Deploy. It authenticates to Azure with OIDC federation (no secrets) and skips the code stages when only the infrastructure changes.
+- **Application Insights**: request traces, calls to the agencies and to the model, and custom metrics (tokens, cost, latency, model calls, verified recommendations), with a dashboard and three e-mail alerts.
+- **Streamlit chat UI** (`interfaz/`) for demos.
+
+## Tech stack
+
+Python 3.13 · FastAPI · Pydantic · httpx · Azure OpenAI (gpt-5-mini, Responses API) · pytest · ruff · Docker · Terraform · Azure Container Apps · Azure Container Registry · Application Insights · Azure DevOps · Streamlit
+
+## Project structure
+
+| Folder | Contents |
+| --- | --- |
+| `agencias/viajaya`, `agencias/travelplus`, `agencias/mundotour` | Simulated agency APIs: `GET /ofertas`, `GET /ofertas/{id}`, `GET /health` |
+| `agencias/mercado_comun` | Shared simulated market: flights, prices and self-contained ids |
+| `agente/app` | Agent API: `POST /chat`, `GET /health`, agent loop, tools, normalisation, prompts |
+| `agente/tests` | 67 tests with a mocked model (12 more per agency) |
+| `agente/evaluacion` | Test conversations and evaluation script with the real model |
+| `infra` | Terraform and image build script |
+| `interfaz` | Streamlit chat interface |
+| `docs` | Design, evaluation and deployment write-ups (Spanish) |
+
+Each API follows the same layered structure:
 
 ```
 app/
-├── main.py            crea la app FastAPI e incluye los routers
-├── core/config.py     configuración
-├── routers/           endpoints HTTP (reciben la petición y llaman al servicio)
-├── schemas/           modelos Pydantic de entrada y salida
-├── services/          lógica de negocio y validaciones
-└── repositories/      acceso a los datos
+├── main.py            creates the FastAPI app and includes the routers
+├── core/config.py     configuration
+├── routers/           HTTP endpoints
+├── schemas/           Pydantic models
+├── services/          business logic and validation
+└── repositories/      data access and calls to other services
 tests/
 ```
 
-## Preparar el entorno (una vez)
+## Running locally
 
-Desde la raíz del proyecto, un solo `.venv` para todo:
+**Setup** (once, from the project root, PowerShell):
 
 ```powershell
 py -3.13 -m venv .venv
@@ -45,25 +88,15 @@ py -3.13 -m venv .venv
 pip install -r requirements-dev.txt -r agencias\viajaya\requirements.txt -r agente\requirements.txt
 ```
 
-`requirements-dev.txt` instala pytest, ruff y el paquete compartido `agencias/mercado_comun` (el mercado simulado
-que usan las tres agencias; cada agencia sigue siendo una API independiente).
-
-## Probar una agencia en local
+**Agencies**, each in its own terminal (ports 8001, 8002 and 8003; docs at `http://localhost:<port>/docs`):
 
 ```powershell
-cd agencias\viajaya
-pytest
-uvicorn app.main:app --port 8001
+cd agencias\viajaya;    uvicorn app.main:app --port 8001
+cd agencias\travelplus; uvicorn app.main:app --port 8002
+cd agencias\mundotour;  uvicorn app.main:app --port 8003
 ```
 
-Puertos: ViajaYa 8001, TravelPlus 8002, MundoTour 8003. Documentación en `http://localhost:<puerto>/docs`.
-
-## Probar el agente en local
-
-1. Arranca las tres agencias (puertos 8001, 8002 y 8003), cada una en su terminal.
-2. En `agente`, copia `.env.example` como `.env` y rellena el endpoint, la clave y el deployment de Azure OpenAI, y una `API_KEY_AGENTE` propia
-   (genérala con `python -c "import secrets; print(secrets.token_urlsafe(32))"`).
-3. Instala y arranca:
+**Agent**: copy `agente\.env.example` to `agente\.env` and fill in your Azure OpenAI endpoint, key and deployment, plus your own `API_KEY_AGENTE` (generate one with `python -c "import secrets; print(secrets.token_urlsafe(32))"`). Then:
 
 ```powershell
 cd agente
@@ -71,88 +104,46 @@ pytest
 uvicorn app.main:app --port 8000 --reload
 ```
 
-4. Abre `http://localhost:8000/docs`, pulsa **Authorize**, pega tu `API_KEY_AGENTE` y prueba `POST /chat` con
-   `{"mensaje": "Quiero ir de Madrid a Roma del 10 al 14 de marzo de 2027, somos 2, máximo 500 euros"}`.
-5. Para seguir la conversación, copia el campo `historial` de la respuesta tal cual en la siguiente petición:
-   `{"mensaje": "¿La segunda incluye maleta?", "historial": [ ...lo que devolvió la respuesta anterior... ]}`.
-   El agente solo tiene en cuenta los 20 mensajes más recientes.
+Open `http://localhost:8000/docs`, click **Authorize**, paste your `API_KEY_AGENTE` and try `POST /chat` with:
 
-## Interfaz de chat (Streamlit)
-
-Una interfaz en local para probar el agente sin Swagger. Llama a `POST /chat` del agente en Azure (o en local) con la API key.
-
-```powershell
-pip install -r interfaz/requirements.txt      # con el .venv activo, una vez
-Copy-Item interfaz\.env.example interfaz\.env   # y rellena URL_AGENTE y API_KEY_AGENTE
-streamlit run interfaz/app.py                 # se abre http://localhost:8501
+```json
+{"mensaje": "Quiero ir de Madrid a Roma del 10 al 14 de marzo de 2027, somos 2, máximo 500 euros"}
 ```
 
-Muestra la conversación, una tabla con las ofertas, la verificación de la recomendación, las agencias que no han respondido y el uso de cada respuesta (tiempo, tokens y coste). La conversación vive en la sesión del navegador: el agente no tiene estado y recibe el historial en cada petición.
+To continue the conversation, send the `historial` field of the response back with the next message.
 
-## Configuración
-
-El agente lee su configuración con pydantic-settings (`agente/app/core/config.py`): clase `Settings` y
-función `get_settings()` con `lru_cache`. Al arrancar valida las variables y, si falta una obligatoria
-(`OPENAI_ENDPOINT`, `OPENAI_API_KEY`, `API_KEY_AGENTE`), no arranca y dice cuál falta.
-
-Opcionales: `REINTENTOS_AGENCIAS` (1 por defecto) y `APPLICATIONINSIGHTS_CONNECTION_STRING` (si existe, envía
-trazas, logs y métricas a Application Insights; en Azure la pone Terraform).
-
-## Contenedores en local (Rancher Desktop)
-
-Los 4 servicios en contenedores, conectados por su nombre como en Azure. Aquí se usa **Rancher Desktop**
-con el motor **containerd** (alternativa gratuita a Docker Desktop). Requiere WSL 2. El comando es `nerdctl`, equivalente a `docker`:
+**Chat UI**:
 
 ```powershell
-nerdctl compose up --build     # agente en http://localhost:8000/docs, agencias en 8001-8003
-nerdctl compose down           # parar y borrar los contenedores
+pip install -r interfaz/requirements.txt
+Copy-Item interfaz\.env.example interfaz\.env   # fill in URL_AGENTE and API_KEY_AGENTE
+streamlit run interfaz/app.py                   # http://localhost:8501
 ```
 
-## Despliegue en Azure
+**Containers** (all four services, connected by name as in Azure): `docker-compose.yml` works with Docker or with Rancher Desktop (`nerdctl compose up --build`).
 
-**Automático:** el pipeline `azure-pipelines.yml` (Azure DevOps) se lanza en cada push a `develop` o `main`:
-prueba, construye las imágenes, evalúa con el modelo real y despliega con Terraform. Si solo cambia la
-infraestructura, se salta las etapas de código.
-
-**A mano:** Terraform en `infra/terraform` y script de imágenes en `infra/scripts`. Paso a paso, decisiones, problemas y
-monitorización en `docs/04_despliegue_en_azure.md`. Para desplegar una versión nueva:
+**Evaluation** (real model, agencies started automatically):
 
 ```powershell
-.\infra\scripts\construir_imagenes.ps1 -Acr <acr> -Tag <n>
-terraform -chdir=infra\terraform apply -var="imagen_tag=<n>"
+cd agente
+python -m evaluacion.evaluar gpt-5-mini
 ```
 
-## Seguridad
+## Deploying to Azure
 
-`POST /chat` exige la cabecera `X-API-Key` con el valor de `API_KEY_AGENTE` (si no, responde 401).
-`GET /health` no la pide. La clave nunca se escribe en el código: en local va en el `.env`, en Azure como
-secreto de la Container App y en el pipeline en un grupo de variables marcada como secreta.
-
-## Cómo comprobar que el agente ha elegido la mejor oferta
-
-Cada recomendación trae un campo `verificacion`, calculado por el código y no por el modelo:
-
-- `criterio`: cómo dice el modelo que ha elegido (`mas_barata`, `mas_barata_directa` u `otro`).
-- `oferta_referencia_id`: la mejor según ese criterio, calculada en Python entre todas las ofertas exactas
-  dentro del presupuesto (`ofertas_comparadas`).
-- `es_la_mejor`: `true` si la recomendada es esa (o igual de barata); `false` si no, o si recomienda otras
-  fechas u otro destino; `null` si el criterio es `otro` (por ejemplo, un horario) y no se puede comprobar.
-- `diferencia_eur`: cuánto más cara es la recomendada que la referencia.
-
-Cada `false` queda además en el log como aviso. En la evaluación, el porcentaje de `es_la_mejor` es una de las métricas.
-
-## Calidad de código (ruff)
-
-`pyproject.toml` (en la raíz) configura **ruff**, que hace dos cosas:
-
-- **Linter** (`ruff check .`): busca errores y malas prácticas sin ejecutar el código (imports sin usar, variables
-  no definidas, excepciones mal encadenadas, líneas demasiado largas...). `ruff check . --fix` arregla las que puede.
-- **Formateador** (`ruff format .`): deja todo el código con el mismo estilo (sangrías, comillas, saltos de línea).
+Step by step, decisions and problems found are in [`docs/04_despliegue_en_azure.md`](docs/04_despliegue_en_azure.md). In short:
 
 ```powershell
-ruff check .
-ruff format .
+terraform -chdir=infra\terraform init
+terraform -chdir=infra\terraform apply                         # first apply with a public test image
+.\infra\scripts\construir_imagenes.ps1 -Acr <acr-name> -Tag 1  # build the images in Azure
+terraform -chdir=infra\terraform apply -var="imagen_tag=1"     # point the apps to them
 ```
 
-Antes de cada commit, los dos deben pasar sin avisos; en el pipeline se ejecutan con `ruff check .` y
-`ruff format --check .` para que no entre código que no cumpla.
+Secrets are passed to Terraform as `TF_VAR_...` environment variables and stored as Container Apps secrets; they are never written to files.
+
+## Security
+
+- `POST /chat` requires the `X-API-Key` header (constant-time comparison); `GET /health` is open for health probes.
+- No secrets in the repository: `.env` files and Terraform state are excluded by `.gitignore` and `.dockerignore`.
+- Containers run as a non-root user; agencies are not reachable from the internet.
