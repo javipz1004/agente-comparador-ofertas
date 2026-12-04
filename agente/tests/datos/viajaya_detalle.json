@@ -1,0 +1,22 @@
+{
+ "id": "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+ "aerolinea": "ITA Airways",
+ "ida": {
+  "origen": "Madrid",
+  "destino": "Roma",
+  "salida": "2027-03-10T21:05:00",
+  "llegada": "2027-03-10T23:43:00",
+  "escalas": 0
+ },
+ "vuelta": {
+  "origen": "Roma",
+  "destino": "Madrid",
+  "salida": "2027-03-14T16:20:00",
+  "llegada": "2027-03-14T18:46:00",
+  "escalas": 0
+ },
+ "pasajeros": 2,
+ "precio_total_eur": 592.58,
+ "equipaje": "Cabina y maleta facturada de 23 kg",
+ "cancelacion": "Gratuita hasta 24 h antes"
+}

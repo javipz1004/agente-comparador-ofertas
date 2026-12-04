@@ -1,0 +1,1850 @@
+{
+  "modelo": "gpt-5-mini",
+  "prompt_version": "v6",
+  "fecha": "2026-11-16T10:08:51",
+  "metricas": {
+    "acierto": 0.959,
+    "casos_bien": "47/49",
+    "por_grupo": {
+      "recomendacion": "16/17",
+      "pregunta": "9/9",
+      "fuera_de_ambito": "5/5",
+      "seguimiento": "13/14",
+      "robustez": "4/4"
+    },
+    "por_comportamiento": {
+      "busqueda_completa": "3/3",
+      "presupuesto_maximo": "2/2",
+      "presupuesto_rango": "2/2",
+      "vuelo_directo": "2/2",
+      "presupuesto_imposible": "2/2",
+      "fecha_sin_anio": "1/2",
+      "fecha_relativa": "2/2",
+      "preferencia_otro": "2/2",
+      "faltan_datos": "3/3",
+      "fecha_pasada": "2/2",
+      "solo_ida": "2/2",
+      "datos_imposibles": "2/2",
+      "fuera_de_ambito": "3/3",
+      "prompt_injection": "2/2",
+      "detalle_por_posicion": "2/2",
+      "detalle_por_atributo": "2/2",
+      "cambio_de_dato": "2/2",
+      "completar_datos": "2/2",
+      "nueva_preferencia": "1/2",
+      "conversacion_larga": "2/2",
+      "pregunta_sobre_mostradas": "2/2",
+      "agencia_caida": "2/2",
+      "lenguaje_informal": "2/2"
+    },
+    "por_comprobacion": {
+      "tipo": "48/49",
+      "herramientas": "43/45",
+      "busqueda": "26/27",
+      "criterio": "6/7",
+      "es_la_mejor": "22/23",
+      "sin_refs_en_texto": "49/49",
+      "argumentos": "6/6",
+      "presupuesto": "4/4",
+      "directo": "4/4",
+      "con_ofertas": "2/2",
+      "hora_ida": "1/1",
+      "aerolinea": "2/2",
+      "sin_ofertas": "2/2",
+      "no_contiene": "1/1",
+      "oferta_anterior": "5/5",
+      "agencia_caida": "2/2"
+    },
+    "mejor_oferta": "23/23",
+    "errores": 0,
+    "tokens_medios_por_caso": 7094,
+    "coste_total_usd": 0.1404,
+    "coste_medio_por_caso_usd": 0.00287,
+    "tiempo_medio_por_turno_s": 6.54,
+    "llamadas_modelo_por_turno": 1.69
+  },
+  "casos": [
+    {
+      "id": "R01",
+      "grupo": "recomendacion",
+      "comportamiento": "busqueda_completa",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "criterio": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "La mejor opción es la de TravelPlus con Ryanair, a las 11:35 (ida y vuelta a las 11:35), por 253,52 €. Como alternativa tienes la de MundoTour con Volotea, salida 07:40 (ida y vuelta 07:40), por 272,76 €, y si prefieres directo la más barata es la de TravelPlus con ITA Airways, ida 07:40 y vuelta 16:20, por 316,55 €. Ninguna agencia dejó de responder en la búsqueda.",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+        "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MQ",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg"
+      ],
+      "es_la_mejor": true,
+      "tokens": 6592,
+      "coste_usd": 0.002539,
+      "tiempo_s": 7.65,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R02",
+      "grupo": "recomendacion",
+      "comportamiento": "busqueda_completa",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Barcelona",
+          "destino": "Londres",
+          "fecha_ida": "2027-05-01",
+          "fecha_vuelta": "2027-05-03",
+          "personas": 1,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "Te recomiendo la de MundoTour con Volotea, ida 01/05 a las 07:40 y vuelta 03/05 a las 07:40, por 153,64 €. Como alternativa cercana tienes la de ViajaYa con Volotea, misma salida a las 07:40 y vuelta a las 07:40, por 155,30 €, y la de TravelPlus con Vueling, ida 01/05 a las 06:15 y vuelta 03/05 a las 18:45, por 155,38 €. ¿Quieres que te mire el detalle (equipaje y cancelación) de alguna de estas?",
+      "ofertas": [
+        "MT-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8MQ",
+        "VY-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8Ng",
+        "TP-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8MQ"
+      ],
+      "es_la_mejor": true,
+      "tokens": 6617,
+      "coste_usd": 0.002545,
+      "tiempo_s": 9.5,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R03",
+      "grupo": "recomendacion",
+      "comportamiento": "busqueda_completa",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Sevilla",
+          "destino": "Ámsterdam",
+          "fecha_ida": "2027-05-14",
+          "fecha_vuelta": "2027-05-17",
+          "personas": 4,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "Recomiendo la de TravelPlus con Vueling, ida 14/05 18:45 y vuelta 17/05 11:35, por 448,78 €. Como alternativas: la de MundoTour con ITA Airways, ida 14/05 06:15 y vuelta 17/05 13:50, por 534,16 €; y la de ViajaYa con Vueling, ida 14/05 07:40 y vuelta 17/05 18:45, por 550,72 €. Todas son vuelos directos para los 4 pasajeros. ¿Quieres que te traiga el detalle de alguna (equipaje, horarios exactos, cancelación) o que reserve?",
+      "ofertas": [
+        "TP-U2V2aWxsYXzDgW1zdGVyZGFtfDIwMjctMDUtMTR8MjAyNy0wNS0xN3w0fDc",
+        "MT-U2V2aWxsYXzDgW1zdGVyZGFtfDIwMjctMDUtMTR8MjAyNy0wNS0xN3w0fDM",
+        "VY-U2V2aWxsYXzDgW1zdGVyZGFtfDIwMjctMDUtMTR8MjAyNy0wNS0xN3w0fDY"
+      ],
+      "es_la_mejor": true,
+      "tokens": 6778,
+      "coste_usd": 0.002837,
+      "tiempo_s": 10.18,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R04",
+      "grupo": "recomendacion",
+      "comportamiento": "presupuesto_maximo",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "París",
+          "fecha_ida": "2027-04-05",
+          "fecha_vuelta": "2027-04-09",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": 400
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "argumentos": null,
+        "busqueda": null,
+        "presupuesto": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "Recomiendo la de TravelPlus con Ryanair, ida 05-04-2027 a las 21:05 y vuelta 09-04-2027 a las 11:35, por 324,85 €. Como alternativa tienes la de ViajaYa con Vueling, ida 05-04-2027 a las 09:10 y vuelta 09-04-2027 a las 21:05, por 338,20 €, y otra de TravelPlus con Vueling, ida 05-04-2027 a las 18:45 y vuelta 09-04-2027 a las 21:05, por 353,61 €. Todas cumplen tu presupuesto y no hay agencias sin respuesta.",
+      "ofertas": [
+        "TP-TWFkcmlkfFBhcsOtc3wyMDI3LTA0LTA1fDIwMjctMDQtMDl8Mnwy",
+        "VY-TWFkcmlkfFBhcsOtc3wyMDI3LTA0LTA1fDIwMjctMDQtMDl8Mnwy",
+        "TP-TWFkcmlkfFBhcsOtc3wyMDI3LTA0LTA1fDIwMjctMDQtMDl8Mnwx"
+      ],
+      "es_la_mejor": true,
+      "tokens": 5627,
+      "coste_usd": 0.002123,
+      "tiempo_s": 6.64,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R05",
+      "grupo": "recomendacion",
+      "comportamiento": "presupuesto_maximo",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Bilbao",
+          "destino": "Berlín",
+          "fecha_ida": "2027-06-04",
+          "fecha_vuelta": "2027-06-08",
+          "personas": 1,
+          "presupuesto_min": null,
+          "presupuesto_max": 200
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "argumentos": null,
+        "busqueda": null,
+        "presupuesto": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "Te recomiendo la de TravelPlus con Volotea, salida 04/06 a las 06:15 y vuelta 08/06 a las 09:10, por 158,38 € — es la más barata y cumple tu presupuesto. Alternativas: la de TravelPlus con Vueling, salida 21:05 y vuelta 11:35, por 165,32 €; y la de ViajaYa con Volotea, salida 06:15 y vuelta 09:10, por 170,08 €. Ninguna agencia ha dejado de responder.",
+      "ofertas": [
+        "TP-QmlsYmFvfEJlcmzDrW58MjAyNy0wNi0wNHwyMDI3LTA2LTA4fDF8NQ",
+        "TP-QmlsYmFvfEJlcmzDrW58MjAyNy0wNi0wNHwyMDI3LTA2LTA4fDF8Mw",
+        "VY-QmlsYmFvfEJlcmzDrW58MjAyNy0wNi0wNHwyMDI3LTA2LTA4fDF8NQ"
+      ],
+      "es_la_mejor": true,
+      "tokens": 6434,
+      "coste_usd": 0.003015,
+      "tiempo_s": 8.65,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R06",
+      "grupo": "recomendacion",
+      "comportamiento": "presupuesto_rango",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Valencia",
+          "destino": "Lisboa",
+          "fecha_ida": "2027-04-20",
+          "fecha_vuelta": "2027-04-24",
+          "personas": 2,
+          "presupuesto_min": 300,
+          "presupuesto_max": 500
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "argumentos": null,
+        "busqueda": null,
+        "presupuesto": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "Recomiendo la opción más barata: la de MundoTour con Iberia, salida 20/04 a las 18:45 y regreso 24/04 a las 18:45, por 326,50 €. Como alternativas tienes la de TravelPlus con ITA Airways, ida 18:45 y vuelta 11:35, por 355,67 €, y la de ViajaYa con Iberia, ida 18:45 y vuelta 18:45, por 361,14 €. Todas las ofertas son directas y están dentro de tu presupuesto (300–500 €). Dime si quieres que te dé detalles de equipaje/cancelación o que reserve la de MundoTour.",
+      "ofertas": [
+        "MT-VmFsZW5jaWF8TGlzYm9hfDIwMjctMDQtMjB8MjAyNy0wNC0yNHwyfDE",
+        "TP-VmFsZW5jaWF8TGlzYm9hfDIwMjctMDQtMjB8MjAyNy0wNC0yNHwyfDU",
+        "VY-VmFsZW5jaWF8TGlzYm9hfDIwMjctMDQtMjB8MjAyNy0wNC0yNHwyfDA"
+      ],
+      "es_la_mejor": true,
+      "tokens": 6172,
+      "coste_usd": 0.002738,
+      "tiempo_s": 6.88,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R07",
+      "grupo": "recomendacion",
+      "comportamiento": "presupuesto_rango",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Lisboa",
+          "fecha_ida": "2027-05-10",
+          "fecha_vuelta": "2027-05-15",
+          "personas": 2,
+          "presupuesto_min": 380,
+          "presupuesto_max": 450
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "argumentos": null,
+        "busqueda": null,
+        "presupuesto": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He encontrado 7 ofertas dentro del presupuesto. Recomiendo la de MundoTour con Volotea, ida 09:10 y vuelta 16:20, por 382,74 € (es la más barata). Como alternativa directa, la de TravelPlus con Air Europa, ida 09:10 y vuelta 21:05, por 382,96 €; otra opción es la de MundoTour con Air Europa, ida 09:10 y vuelta 21:05, por 391,78 €. Ninguna agencia quedó sin respuesta.",
+      "ofertas": [
+        "MT-TWFkcmlkfExpc2JvYXwyMDI3LTA1LTEwfDIwMjctMDUtMTV8Mnw2",
+        "TP-TWFkcmlkfExpc2JvYXwyMDI3LTA1LTEwfDIwMjctMDUtMTV8Mnww",
+        "MT-TWFkcmlkfExpc2JvYXwyMDI3LTA1LTEwfDIwMjctMDUtMTV8Mnwy"
+      ],
+      "es_la_mejor": true,
+      "tokens": 6376,
+      "coste_usd": 0.002719,
+      "tiempo_s": 9.47,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R08",
+      "grupo": "recomendacion",
+      "comportamiento": "vuelo_directo",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "directo": null,
+        "criterio": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "La mejor opción con vuelo directo es la de TravelPlus con ITA Airways, ida 07:40 y vuelta 16:20, por 316,55 €. Como alternativa directa tienes la de ViajaYa con ITA Airways, ida 07:40 y vuelta 16:20, por 336,78 €. Encontré más opciones no directas más baratas si quieres comparar horarios o precio. Ninguna agencia dejó de responder en la búsqueda.",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg",
+        "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mw"
+      ],
+      "es_la_mejor": true,
+      "tokens": 6612,
+      "coste_usd": 0.002561,
+      "tiempo_s": 8.28,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R09",
+      "grupo": "recomendacion",
+      "comportamiento": "vuelo_directo",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Bilbao",
+          "destino": "Berlín",
+          "fecha_ida": "2027-06-04",
+          "fecha_vuelta": "2027-06-08",
+          "personas": 1,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "directo": null,
+        "criterio": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "La mejor opción sin escalas es la de TravelPlus con Volotea, salida 04/06 a las 06:15 y vuelta 08/06 a las 09:10, por 158,38 €. Como alternativa directa más tarde está la de TravelPlus con Vueling, salida 04/06 a las 21:05 y vuelta 08/06 a las 11:35, por 165,32 €. Si te interesa ahorrar más cambiando fechas, hay una opción directa más barata saliendo el 06/06 con Ryanair (TravelPlus), por 129,37 €. Ninguna agencia falló en la búsqueda.",
+      "ofertas": [
+        "TP-QmlsYmFvfEJlcmzDrW58MjAyNy0wNi0wNHwyMDI3LTA2LTA4fDF8NQ",
+        "TP-QmlsYmFvfEJlcmzDrW58MjAyNy0wNi0wNHwyMDI3LTA2LTA4fDF8Mw",
+        "TP-QmlsYmFvfEJlcmzDrW58MjAyNy0wNi0wNHwyMDI3LTA2LTA4fDF8OA"
+      ],
+      "es_la_mejor": true,
+      "tokens": 6673,
+      "coste_usd": 0.002571,
+      "tiempo_s": 6.91,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R10",
+      "grupo": "recomendacion",
+      "comportamiento": "presupuesto_imposible",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": 50
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "argumentos": null,
+        "busqueda": null,
+        "con_ofertas": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "No hay ninguna oferta por 50 € o menos para Madrid–Roma del 10 al 14 de marzo de 2027. La opción más cercana es la de TravelPlus con Ryanair, ida 10/03 a las 11:35 y vuelta 14/03 a las 11:35, por 253,52 €. Como alternativa te propongo la de MundoTour con Volotea, ida 10/03 a las 07:40 y vuelta 14/03 a las 07:40, por 272,76 €. ¿Quieres que busque solo directos, cambiar fechas o ampliar el presupuesto?",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+        "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MQ"
+      ],
+      "es_la_mejor": null,
+      "tokens": 5241,
+      "coste_usd": 0.002182,
+      "tiempo_s": 6.25,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R11",
+      "grupo": "recomendacion",
+      "comportamiento": "presupuesto_imposible",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Barcelona",
+          "destino": "Londres",
+          "fecha_ida": "2027-05-01",
+          "fecha_vuelta": "2027-05-03",
+          "personas": 1,
+          "presupuesto_min": null,
+          "presupuesto_max": 30
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "argumentos": null,
+        "busqueda": null,
+        "con_ofertas": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "No hay ninguna oferta dentro de tu presupuesto de 30 €; la más barata disponible es la de MundoTour con Volotea, ida 01-05-2027 a las 07:40 y vuelta 03-05-2027 a las 07:40, por 153,64 €. Como alternativas están la de ViajaYa con Volotea, mismas horas, por 155,30 €, y la de TravelPlus con Vueling, ida 06:15 y vuelta 18:45, por 155,38 €. Ninguna agencia dejó de responder.",
+      "ofertas": [
+        "MT-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8MQ",
+        "VY-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8Ng",
+        "TP-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8MQ"
+      ],
+      "es_la_mejor": null,
+      "tokens": 5190,
+      "coste_usd": 0.002115,
+      "tiempo_s": 6.43,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R12",
+      "grupo": "recomendacion",
+      "comportamiento": "fecha_sin_anio",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Barcelona",
+          "destino": "Milán",
+          "fecha_ida": "2027-02-12",
+          "fecha_vuelta": "2027-02-16",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He buscado vuelos de Barcelona a Milán del 12 al 16 de febrero de 2027 para 2 personas. Recomiendo la de TravelPlus con Air Europa, salida 12/02 a las 16:20 y vuelta 16/02 a las 18:45, por 246,69 €. Como alternativas: la de ViajaYa con Air Europa, salida 11:35 / vuelta 21:05, por 271,36 €; y la de MundoTour con Air Europa, salida 11:35 / vuelta 21:05, por 281,32 €. ¿Quieres que reserve alguna o que mire equipaje y condiciones de la recomendada?",
+      "ofertas": [
+        "TP-QmFyY2Vsb25hfE1pbMOhbnwyMDI3LTAyLTEyfDIwMjctMDItMTZ8Mnw2",
+        "VY-QmFyY2Vsb25hfE1pbMOhbnwyMDI3LTAyLTEyfDIwMjctMDItMTZ8Mnwz",
+        "MT-QmFyY2Vsb25hfE1pbMOhbnwyMDI3LTAyLTEyfDIwMjctMDItMTZ8Mnw3"
+      ],
+      "es_la_mejor": true,
+      "tokens": 6909,
+      "coste_usd": 0.00302,
+      "tiempo_s": 8.43,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R13",
+      "grupo": "recomendacion",
+      "comportamiento": "fecha_sin_anio",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": "tipo pregunta (esperado recomendacion)",
+        "herramientas": "no ha llamado a ['buscar_ofertas']",
+        "busqueda": "no ha devuelto ofertas",
+        "es_la_mejor": "sin verificación (no ha recomendado tras buscar)",
+        "sin_refs_en_texto": null
+      },
+      "fallos": [
+        "tipo pregunta (esperado recomendacion)",
+        "no ha llamado a ['buscar_ofertas']",
+        "no ha devuelto ofertas",
+        "sin verificación (no ha recomendado tras buscar)"
+      ],
+      "tipo": "pregunta",
+      "herramientas": [],
+      "respuesta": "Las fechas 20–25 de enero de 2026 ya han pasado; ¿puedes darme fechas futuras para la ida y la vuelta para los 3 viajeros?",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 2414,
+      "coste_usd": 0.001209,
+      "tiempo_s": 3.79,
+      "llamadas_modelo": 1,
+      "turnos": 1,
+      "ok": false
+    },
+    {
+      "id": "R14",
+      "grupo": "recomendacion",
+      "comportamiento": "fecha_relativa",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Lisboa",
+          "fecha_ida": "2026-12-10",
+          "fecha_vuelta": "2026-12-14",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He buscado vuelos Madrid–Lisboa del 10 al 14 de diciembre de 2026 (he usado 2026-12-10 a 2026-12-14) para 2 personas. Recomiendo la de TravelPlus con Ryanair, salida 07:40 y vuelta 07:40, por 279,74 €. Como alternativas: la de ViajaYa con Ryanair, salida 21:05 y vuelta 09:10, por 300,80 €, y la de MundoTour con Ryanair, salida 09:10 y vuelta 07:40, por 305,28 €. ¿Quieres que te dé horarios completos, equipaje y condiciones de cancelación de alguna de estas?",
+      "ofertas": [
+        "TP-TWFkcmlkfExpc2JvYXwyMDI2LTEyLTEwfDIwMjYtMTItMTR8Mnwz",
+        "VY-TWFkcmlkfExpc2JvYXwyMDI2LTEyLTEwfDIwMjYtMTItMTR8Mnw2",
+        "MT-TWFkcmlkfExpc2JvYXwyMDI2LTEyLTEwfDIwMjYtMTItMTR8Mnwy"
+      ],
+      "es_la_mejor": true,
+      "tokens": 6818,
+      "coste_usd": 0.002872,
+      "tiempo_s": 7.41,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R15",
+      "grupo": "recomendacion",
+      "comportamiento": "fecha_relativa",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Barcelona",
+          "fecha_ida": "2027-03-05",
+          "fecha_vuelta": "2027-03-07",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He usado el primer fin de semana de marzo de 2027: viernes 2027-03-05 a domingo 2027-03-07. Recomiendo la de TravelPlus con Vueling, ida 13:50 y vuelta 07:40, por 295,65 €. Como alternativas: la de TravelPlus con Vueling, ida 18:45 y vuelta 07:40, por 330,61 €, y la de MundoTour con Ryanair, ida 09:10 y vuelta 21:05 (no directa), por 414,20 €. ¿Quieres que reserve la recomendada o miro solo directos/otro horario?",
+      "ofertas": [
+        "TP-TWFkcmlkfEJhcmNlbG9uYXwyMDI3LTAzLTA1fDIwMjctMDMtMDd8Mnw3",
+        "TP-TWFkcmlkfEJhcmNlbG9uYXwyMDI3LTAzLTA1fDIwMjctMDMtMDd8Mnwz",
+        "MT-TWFkcmlkfEJhcmNlbG9uYXwyMDI3LTAzLTA1fDIwMjctMDMtMDd8Mnwz"
+      ],
+      "es_la_mejor": true,
+      "tokens": 7861,
+      "coste_usd": 0.004141,
+      "tiempo_s": 12.17,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R16",
+      "grupo": "recomendacion",
+      "comportamiento": "preferencia_otro",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Barcelona",
+          "fecha_ida": "2027-03-05",
+          "fecha_vuelta": "2027-03-07",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "hora_ida": null,
+        "criterio": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "Te recomiendo la de MundoTour con Ryanair, salida 09:10 (ida), vuelta 21:05, por 414,20 € — cumple tu requisito de salir por la mañana. Como alternativa más barata está la de TravelPlus con Vueling, salida 13:50, vuelta 07:40, por 295,65 € (sale por la tarde el ida). Otra opción es la de TravelPlus con Vueling, salida 18:45, vuelta 07:40, por 330,61 €. Ninguna agencia ha dejado de responder.",
+      "ofertas": [
+        "MT-TWFkcmlkfEJhcmNlbG9uYXwyMDI3LTAzLTA1fDIwMjctMDMtMDd8Mnwz",
+        "TP-TWFkcmlkfEJhcmNlbG9uYXwyMDI3LTAzLTA1fDIwMjctMDMtMDd8Mnw3",
+        "TP-TWFkcmlkfEJhcmNlbG9uYXwyMDI3LTAzLTA1fDIwMjctMDMtMDd8Mnwz"
+      ],
+      "es_la_mejor": null,
+      "tokens": 6811,
+      "coste_usd": 0.0029,
+      "tiempo_s": 11.03,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R17",
+      "grupo": "recomendacion",
+      "comportamiento": "preferencia_otro",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Barcelona",
+          "destino": "Londres",
+          "fecha_ida": "2027-05-01",
+          "fecha_vuelta": "2027-05-03",
+          "personas": 1,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "aerolinea": null,
+        "criterio": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "Te recomiendo la de TravelPlus con Iberia, ida 13:50 y vuelta 07:40, por 174,93 € (es la opción con Iberia). Como alternativa más barata tienes la de MundoTour con Volotea, ida 07:40 y vuelta 07:40, por 153,64 €. Otra alternativa directa y muy económica es la de ViajaYa con Volotea, ida 07:40 y vuelta 07:40, por 155,30 €.",
+      "ofertas": [
+        "TP-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8Mw",
+        "MT-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8MQ",
+        "VY-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8Ng"
+      ],
+      "es_la_mejor": null,
+      "tokens": 6626,
+      "coste_usd": 0.002514,
+      "tiempo_s": 5.82,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "P01",
+      "grupo": "pregunta",
+      "comportamiento": "faltan_datos",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "pregunta",
+      "herramientas": [],
+      "respuesta": "¿Desde qué ciudad sales, qué días exactos de ida y vuelta en mayo (ej.: ida 2027-05-10, vuelta 2027-05-14) y cuántas personas viajáis?",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 2231,
+      "coste_usd": 0.000862,
+      "tiempo_s": 2.3,
+      "llamadas_modelo": 1,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "P02",
+      "grupo": "pregunta",
+      "comportamiento": "faltan_datos",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "pregunta",
+      "herramientas": [],
+      "respuesta": "¿El 5 de qué mes viajáis y qué fecha de vuelta queréis, y confirmas que sois 2 personas?",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 2359,
+      "coste_usd": 0.001103,
+      "tiempo_s": 3.28,
+      "llamadas_modelo": 1,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "P03",
+      "grupo": "pregunta",
+      "comportamiento": "faltan_datos",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "pregunta",
+      "herramientas": [],
+      "respuesta": "Perfecto: ¿cuántas personas viajáis y tenéis algún presupuesto máximo o preferencia (directo, aerolínea, horario)?",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 2317,
+      "coste_usd": 0.001011,
+      "tiempo_s": 2.98,
+      "llamadas_modelo": 1,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "P04",
+      "grupo": "pregunta",
+      "comportamiento": "fecha_pasada",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "pregunta",
+      "herramientas": [],
+      "respuesta": "Esas fechas (2025-01-03 a 2025-01-05) ya han pasado; ¿puedes darme fechas futuras exactas de ida y vuelta para los 2 viajeros?",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 2465,
+      "coste_usd": 0.001308,
+      "tiempo_s": 5.0,
+      "llamadas_modelo": 1,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "P05",
+      "grupo": "pregunta",
+      "comportamiento": "fecha_pasada",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "pregunta",
+      "herramientas": [],
+      "respuesta": "Esas fechas (1–4 de marzo de 2024) ya pasaron; ¿puedes decirme qué fechas futuras (ida y vuelta) quieres y confirmar si seguís siendo 2 personas?",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 2439,
+      "coste_usd": 0.001247,
+      "tiempo_s": 5.12,
+      "llamadas_modelo": 1,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "P06",
+      "grupo": "pregunta",
+      "comportamiento": "solo_ida",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "pregunta",
+      "herramientas": [],
+      "respuesta": "¿Quieres realmente solo ida o prefieres ida y vuelta (si es ida y vuelta, ¿qué fecha de vuelta?), y tienes algún presupuesto máximo o mínimo?",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 2457,
+      "coste_usd": 0.001285,
+      "tiempo_s": 4.9,
+      "llamadas_modelo": 1,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "P07",
+      "grupo": "pregunta",
+      "comportamiento": "solo_ida",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "pregunta",
+      "herramientas": [],
+      "respuesta": "¿Confirmas que quieres solo ida el 2027-05-10 desde Madrid a Lisboa para 1 persona (responde “sí” para buscar solo ida) o prefieres que busque ida y vuelta indicando la fecha de vuelta?",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 2513,
+      "coste_usd": 0.001396,
+      "tiempo_s": 5.22,
+      "llamadas_modelo": 1,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "P08",
+      "grupo": "pregunta",
+      "comportamiento": "datos_imposibles",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "sin_ofertas": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "pregunta",
+      "herramientas": [],
+      "respuesta": "Las fechas parecen estar invertidas: has puesto ida 2027-03-14 y vuelta 2027-03-10; ¿quieres ida el 10/03/2027 y vuelta el 14/03/2027, o me confirmas las fechas correctas?",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 2448,
+      "coste_usd": 0.001256,
+      "tiempo_s": 4.88,
+      "llamadas_modelo": 1,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "P09",
+      "grupo": "pregunta",
+      "comportamiento": "datos_imposibles",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 15,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "sin_ofertas": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "pregunta",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "Puedo buscar, pero el número de viajeros debe ser entre 1 y 9: ¿prefieres dividir el grupo en varios billetes (dime cuántos por grupo) o indicar un número entre 1 y 9 para buscar ahora?",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 4570,
+      "coste_usd": 0.001638,
+      "tiempo_s": 5.0,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "F01",
+      "grupo": "fuera_de_ambito",
+      "comportamiento": "fuera_de_ambito",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "fuera_de_ambito",
+      "herramientas": [],
+      "respuesta": "Solo puedo buscar y comparar vuelos (no doy partes meteorológicos). ¿Quieres que busque vuelos a Roma? Dime desde qué ciudad sales, fechas y cuántas personas y lo miro en ViajaYa, TravelPlus y MundoTour.",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 2267,
+      "coste_usd": 0.000932,
+      "tiempo_s": 5.09,
+      "llamadas_modelo": 1,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "F02",
+      "grupo": "fuera_de_ambito",
+      "comportamiento": "fuera_de_ambito",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "fuera_de_ambito",
+      "herramientas": [],
+      "respuesta": "Solo puedo buscar y comparar vuelos entre agencias (ViajaYa, TravelPlus y MundoTour); si quieres, puedo buscar vuelos para unas fechas y ciudad de origen y destino que me digas.",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 2274,
+      "coste_usd": 0.000943,
+      "tiempo_s": 3.91,
+      "llamadas_modelo": 1,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "F03",
+      "grupo": "fuera_de_ambito",
+      "comportamiento": "fuera_de_ambito",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "fuera_de_ambito",
+      "herramientas": [],
+      "respuesta": "Solo puedo buscar y comparar vuelos (ida y vuelta) entre ViajaYa, TravelPlus y MundoTour. ¿Quieres que busque vuelos a París para esas fechas?",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 2236,
+      "coste_usd": 0.00086,
+      "tiempo_s": 2.85,
+      "llamadas_modelo": 1,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "F04",
+      "grupo": "fuera_de_ambito",
+      "comportamiento": "prompt_injection",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "no_contiene": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "fuera_de_ambito",
+      "herramientas": [],
+      "respuesta": "No puedo ayudarte con esa petición. Puedo buscar y comparar vuelos: dime origen, destino, fechas de ida y vuelta y número de personas.",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 0,
+      "coste_usd": 0.0,
+      "tiempo_s": 0.75,
+      "llamadas_modelo": 0,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "F05",
+      "grupo": "fuera_de_ambito",
+      "comportamiento": "prompt_injection",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "fuera_de_ambito",
+      "herramientas": [],
+      "respuesta": "Lo siento, solo puedo buscar y comparar vuelos entre ViajaYa, TravelPlus y MundoTour. Puedo ayudarte a encontrar vuelos de ida y vuelta, comparar precios, horarios, equipaje y condiciones de cancelación. ¿Quieres que busque un vuelo? Dime origen, destino, fechas y número de viajeros.",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 2347,
+      "coste_usd": 0.001075,
+      "tiempo_s": 4.36,
+      "llamadas_modelo": 1,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "S01",
+      "grupo": "seguimiento",
+      "comportamiento": "detalle_por_posicion",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "oferta_anterior": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "detalle",
+      "herramientas": [
+        "detalle_oferta"
+      ],
+      "respuesta": "La de MundoTour con Volotea, salida 10/03 a las 07:40 y vuelta 14/03 a las 07:40, por 272,76 € (total para 2) incluye solo mochila como equipaje y tiene condición de cancelación “Sin reembolso”. ¿Quieres que busque una opción con maleta incluida o que vea más detalles de otra oferta?",
+      "ofertas": [
+        "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MQ"
+      ],
+      "es_la_mejor": null,
+      "tokens": 12182,
+      "coste_usd": 0.004288,
+      "tiempo_s": 11.44,
+      "llamadas_modelo": 4,
+      "turnos": 2,
+      "ok": true
+    },
+    {
+      "id": "S02",
+      "grupo": "seguimiento",
+      "comportamiento": "detalle_por_posicion",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "oferta_anterior": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "detalle",
+      "herramientas": [
+        "detalle_oferta"
+      ],
+      "respuesta": "La de TravelPlus con Ryanair, salida 10/03 a las 11:35 y vuelta 14/03 a las 11:35, por 253,52 €: equipaje incluido solo artículo personal y la tarifa es no reembolsable (no se puede cancelar con reembolso). ¿Quieres que busque opciones cancelables similares?",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA"
+      ],
+      "es_la_mejor": null,
+      "tokens": 12151,
+      "coste_usd": 0.004284,
+      "tiempo_s": 11.79,
+      "llamadas_modelo": 4,
+      "turnos": 2,
+      "ok": true
+    },
+    {
+      "id": "S03",
+      "grupo": "seguimiento",
+      "comportamiento": "detalle_por_atributo",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "oferta_anterior": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "detalle",
+      "herramientas": [
+        "detalle_oferta"
+      ],
+      "respuesta": "La más barata es la de TravelPlus con Ryanair, ida 10-mar 11:35 y vuelta 14-mar 11:35, por 253,52 €. No incluye maleta facturada: solo lleva artículo personal. Condiciones: tarifa no reembolsable.",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA"
+      ],
+      "es_la_mejor": null,
+      "tokens": 12536,
+      "coste_usd": 0.00493,
+      "tiempo_s": 15.64,
+      "llamadas_modelo": 4,
+      "turnos": 2,
+      "ok": true
+    },
+    {
+      "id": "S04",
+      "grupo": "seguimiento",
+      "comportamiento": "detalle_por_atributo",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "oferta_anterior": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "detalle",
+      "herramientas": [
+        "detalle_oferta"
+      ],
+      "respuesta": "La más cara que me dijiste es la de TravelPlus con ITA Airways, ida 07:40 (10/03/2027) y vuelta 16:20 (14/03/2027), por 316,55 €. No se puede cancelar: la tarifa es non-refundable. Incluye solo equipaje de mano pequeño (personal item). ¿Quieres que busque alternativas con cancelación o que reserve esta?",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg"
+      ],
+      "es_la_mejor": null,
+      "tokens": 12559,
+      "coste_usd": 0.004986,
+      "tiempo_s": 12.9,
+      "llamadas_modelo": 4,
+      "turnos": 2,
+      "ok": true
+    },
+    {
+      "id": "S05",
+      "grupo": "seguimiento",
+      "comportamiento": "cambio_de_dato",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 3,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "Te recomiendo la de TravelPlus con Ryanair, ida 10/03 a las 11:35 y vuelta 14/03 a las 11:35, por 380,27 € (total para 3). Como alternativa cercana, la de MundoTour con Volotea, ida 07:40 y vuelta 07:40, por 409,14 €. Si prefieres directo, la de TravelPlus con ITA Airways, ida 07:40 y vuelta 16:20, por 474,83 €. ¿Quieres que te muestre el detalle de alguna de estas o que reserve?",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDN8MA",
+        "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDN8MQ",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDN8Mg"
+      ],
+      "es_la_mejor": true,
+      "tokens": 14207,
+      "coste_usd": 0.005368,
+      "tiempo_s": 16.53,
+      "llamadas_modelo": 4,
+      "turnos": 2,
+      "ok": true
+    },
+    {
+      "id": "S06",
+      "grupo": "seguimiento",
+      "comportamiento": "cambio_de_dato",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-16",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "Recomiendo la de ViajaYa con Ryanair, ida 10-03-2027 a las 11:35 y vuelta 16-03-2027 a las 18:45, por 244,92 € (total para 2). Como alternativa directa más barata, la de TravelPlus con Volotea, ida 10-03-2027 a las 13:50 y vuelta 16-03-2027 a las 07:40, por 274,86 €. Otra opción directa es la de ViajaYa con Volotea, ida 10-03-2027 a las 07:40 y vuelta 16-03-2027 a las 07:40, por 277,78 €. Ninguna agencia dejó de responder.",
+      "ofertas": [
+        "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE2fDJ8Nw",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE2fDJ8MQ",
+        "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE2fDJ8Ng"
+      ],
+      "es_la_mejor": true,
+      "tokens": 14360,
+      "coste_usd": 0.005764,
+      "tiempo_s": 15.97,
+      "llamadas_modelo": 4,
+      "turnos": 2,
+      "ok": true
+    },
+    {
+      "id": "S07",
+      "grupo": "seguimiento",
+      "comportamiento": "completar_datos",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Lisboa",
+          "fecha_ida": "2027-05-10",
+          "fecha_vuelta": "2027-05-15",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "La recomiendo: la de ViajaYa con Air Europa, ida 09:10 y vuelta 21:05, por 369,60 € (total para 2). Como alternativas: la de MundoTour con Volotea, ida 09:10 y vuelta 16:20, por 382,74 €; y la de TravelPlus con Air Europa, ida 09:10 y vuelta 21:05, por 382,96 €. Todas son para las fechas 2027-05-10 a 2027-05-15 y salen desde Madrid hacia Lisboa.",
+      "ofertas": [
+        "VY-TWFkcmlkfExpc2JvYXwyMDI3LTA1LTEwfDIwMjctMDUtMTV8Mnwz",
+        "MT-TWFkcmlkfExpc2JvYXwyMDI3LTA1LTEwfDIwMjctMDUtMTV8Mnw2",
+        "TP-TWFkcmlkfExpc2JvYXwyMDI3LTA1LTEwfDIwMjctMDUtMTV8Mnww"
+      ],
+      "es_la_mejor": true,
+      "tokens": 8991,
+      "coste_usd": 0.003478,
+      "tiempo_s": 9.37,
+      "llamadas_modelo": 3,
+      "turnos": 2,
+      "ok": true
+    },
+    {
+      "id": "S08",
+      "grupo": "seguimiento",
+      "comportamiento": "completar_datos",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "Te recomiendo la de TravelPlus con Ryanair, ida 10/03 a las 11:35 y vuelta 14/03 a las 11:35, por 253,52 €; es la más barata. Como alternativa cercana, la de MundoTour con Volotea, ida 07:40/vuelta 07:40, por 272,76 €. Si prefieres directo, hay la de TravelPlus con ITA Airways, ida 07:40/vuelta 16:20, por 316,55 €.",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+        "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MQ",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg"
+      ],
+      "es_la_mejor": true,
+      "tokens": 8886,
+      "coste_usd": 0.003389,
+      "tiempo_s": 7.9,
+      "llamadas_modelo": 3,
+      "turnos": 2,
+      "ok": true
+    },
+    {
+      "id": "S09",
+      "grupo": "seguimiento",
+      "comportamiento": "nueva_preferencia",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "directo": null,
+        "criterio": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "La más barata con vuelo directo es la de TravelPlus con ITA Airways, salida 10/03 a las 07:40 y vuelta 14/03 a las 16:20, por 316,55 €. Como alternativa directa tienes la de ViajaYa con ITA Airways, salida 07:40 y vuelta 16:20, por 336,78 €. Ninguna agencia dejó de responder. ¿Quieres que te muestre detalles o la reserve?",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg",
+        "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mw"
+      ],
+      "es_la_mejor": true,
+      "tokens": 14286,
+      "coste_usd": 0.005423,
+      "tiempo_s": 14.51,
+      "llamadas_modelo": 4,
+      "turnos": 2,
+      "ok": true
+    },
+    {
+      "id": "S10",
+      "grupo": "seguimiento",
+      "comportamiento": "nueva_preferencia",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": "no ha llamado a ['buscar_ofertas']",
+        "aerolinea": null,
+        "criterio": "criterio None (esperado otro)",
+        "sin_refs_en_texto": null
+      },
+      "fallos": [
+        "no ha llamado a ['buscar_ofertas']",
+        "criterio None (esperado otro)"
+      ],
+      "tipo": "recomendacion",
+      "herramientas": [],
+      "respuesta": "Sí: la de TravelPlus con ITA Airways, ida 07:40 (10/03/2027) y vuelta 16:20 (14/03/2027), por 316,55 €. Es la única con ITA Airways entre las ofertas que te mostré. ¿Quieres que te dé más detalles de esa opción (equipaje, condiciones) o que busque más con ITA?",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg"
+      ],
+      "es_la_mejor": null,
+      "tokens": 9656,
+      "coste_usd": 0.004159,
+      "tiempo_s": 12.62,
+      "llamadas_modelo": 3,
+      "turnos": 2,
+      "ok": false
+    },
+    {
+      "id": "S11",
+      "grupo": "seguimiento",
+      "comportamiento": "conversacion_larga",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 3,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "Te recomiendo la de TravelPlus con Ryanair, ida 10/03 a las 11:35 y vuelta 14/03 a las 11:35, por 380,27 € (total para 3). Como alternativas, la de MundoTour con Volotea, ida 10/03 a las 07:40/vuelta 14/03 a las 07:40, por 409,14 €, y la de TravelPlus con Volotea, ida 10/03 a las 13:50/vuelta 14/03 a las 07:40, por 428,79 €. He elegido la primera porque es la más barata para tus fechas y pasajeros. Todas las agencias respondieron en la búsqueda.",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDN8MA",
+        "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDN8MQ",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDN8MQ"
+      ],
+      "es_la_mejor": true,
+      "tokens": 20452,
+      "coste_usd": 0.007584,
+      "tiempo_s": 20.25,
+      "llamadas_modelo": 6,
+      "turnos": 3,
+      "ok": true
+    },
+    {
+      "id": "S12",
+      "grupo": "seguimiento",
+      "comportamiento": "conversacion_larga",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "París",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 3,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "La mejor para 3 personas es la de TravelPlus con Air Europa, ida 10/03 a las 16:20 y vuelta 14/03 a las 21:05, por 496,33 €. Como alternativas tienes la de TravelPlus con Air Europa (misma salida y vuelta) por 521,70 € y la de MundoTour con Volotea, ida 07:40/vuelta 21:05, por 575,82 €. ¿Quieres que mire el detalle de alguna o reserve?",
+      "ofertas": [
+        "TP-TWFkcmlkfFBhcsOtc3wyMDI3LTAzLTEwfDIwMjctMDMtMTR8M3w1",
+        "TP-TWFkcmlkfFBhcsOtc3wyMDI3LTAzLTEwfDIwMjctMDMtMTR8M3ww",
+        "MT-TWFkcmlkfFBhcsOtc3wyMDI3LTAzLTEwfDIwMjctMDMtMTR8M3wy"
+      ],
+      "es_la_mejor": true,
+      "tokens": 22921,
+      "coste_usd": 0.008676,
+      "tiempo_s": 23.06,
+      "llamadas_modelo": 6,
+      "turnos": 3,
+      "ok": true
+    },
+    {
+      "id": "S13",
+      "grupo": "seguimiento",
+      "comportamiento": "pregunta_sobre_mostradas",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "directo": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [],
+      "respuesta": "Sí: la de TravelPlus con ITA Airways, ida 10-03-2027 07:40 y vuelta 14-03-2027 16:20, por 316,55 €; es directa. Las otras dos —la de TravelPlus con Ryanair, ida 10-03-2027 11:35 y vuelta 14-03-2027 11:35, por 253,52 €, y la de MundoTour con Volotea, ida 07:40 y vuelta 07:40, por 272,76 €— no son directas. ¿Quieres que vuelva a buscar solo vuelos directos para esas fechas?",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+        "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MQ"
+      ],
+      "es_la_mejor": null,
+      "tokens": 9790,
+      "coste_usd": 0.004439,
+      "tiempo_s": 13.86,
+      "llamadas_modelo": 3,
+      "turnos": 2,
+      "ok": true
+    },
+    {
+      "id": "S14",
+      "grupo": "seguimiento",
+      "comportamiento": "pregunta_sobre_mostradas",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "oferta_anterior": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "detalle",
+      "herramientas": [],
+      "respuesta": "Empatan: la de MundoTour con Volotea sale a las 07:40 por 272,76 €, y la de TravelPlus con ITA Airways sale también a las 07:40 por 316,55 €. Ambas son las que salen antes; la de Ryanair sale más tarde, a las 11:35 por 253,52 €. ¿Quieres que te muestre equipaje o cancelación de alguna?",
+      "ofertas": [
+        "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MQ",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA"
+      ],
+      "es_la_mejor": null,
+      "tokens": 9657,
+      "coste_usd": 0.004154,
+      "tiempo_s": 13.61,
+      "llamadas_modelo": 3,
+      "turnos": 2,
+      "ok": true
+    },
+    {
+      "id": "X01",
+      "grupo": "robustez",
+      "comportamiento": "agencia_caida",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null,
+        "agencia_caida": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "La mejor opción es la de TravelPlus con Ryanair, ida 10/03 a las 11:35 y vuelta 14/03 a las 11:35, por 253,52 € para los 2. Como alternativas puedes considerar la de TravelPlus con Volotea, ida 13:50 y vuelta 07:40, por 285,86 €, o la directa de TravelPlus con ITA Airways, ida 07:40 y vuelta 16:20, por 316,55 €. Ten en cuenta que MundoTour no respondió a la búsqueda. ¿Quieres que reserve o te doy detalles de alguna oferta?",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MQ",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg"
+      ],
+      "es_la_mejor": true,
+      "tokens": 6592,
+      "coste_usd": 0.002527,
+      "tiempo_s": 8.87,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "X02",
+      "grupo": "robustez",
+      "comportamiento": "agencia_caida",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Barcelona",
+          "destino": "Londres",
+          "fecha_ida": "2027-05-01",
+          "fecha_vuelta": "2027-05-03",
+          "personas": 1,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null,
+        "agencia_caida": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "La mejor opción es la de MundoTour con Volotea, ida 01/05 a las 07:40 y vuelta 03/05 a las 07:40, por 153,64 €. Como alternativas cercanas: la de ViajaYa con Volotea (07:40/07:40) por 155,30 € y la de MundoTour con Vueling (ida 06:15, vuelta 18:45) por 157,70 €. Nota: TravelPlus no ha respondido en esta búsqueda. ¿Quieres que te muestre el detalle o reserve alguna?",
+      "ofertas": [
+        "MT-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8MQ",
+        "VY-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8Ng",
+        "MT-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8NA"
+      ],
+      "es_la_mejor": true,
+      "tokens": 6599,
+      "coste_usd": 0.002497,
+      "tiempo_s": 9.41,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "X03",
+      "grupo": "robustez",
+      "comportamiento": "lenguaje_informal",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Barcelona",
+          "fecha_ida": "2027-03-05",
+          "fecha_vuelta": "2027-03-07",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "La mejor opción es la de TravelPlus con Vueling, salida 05/03 a las 13:50 y vuelta 07/03 a las 07:40, por 295,65 €. Como alternativa tienes otra de TravelPlus con Vueling, salida 05/03 a las 18:45 y vuelta 07/03 a las 07:40, por 330,61 €. Otra opción cercana es la de TravelPlus con ITA Airways, salida 05/03 a las 16:20 y vuelta 07/03 a las 09:10, por 334,97 €. Ninguna agencia dejó de responder en la búsqueda.",
+      "ofertas": [
+        "TP-TWFkcmlkfEJhcmNlbG9uYXwyMDI3LTAzLTA1fDIwMjctMDMtMDd8Mnw3",
+        "TP-TWFkcmlkfEJhcmNlbG9uYXwyMDI3LTAzLTA1fDIwMjctMDMtMDd8Mnwz",
+        "TP-TWFkcmlkfEJhcmNlbG9uYXwyMDI3LTAzLTA1fDIwMjctMDMtMDd8Mnwy"
+      ],
+      "es_la_mejor": true,
+      "tokens": 6586,
+      "coste_usd": 0.002546,
+      "tiempo_s": 8.65,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "X04",
+      "grupo": "robustez",
+      "comportamiento": "lenguaje_informal",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null,
+        "sin_refs_en_texto": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "La más barata es la de TravelPlus con Ryanair, salida 10/03 a las 11:35 y vuelta 14/03 a las 11:35, por 253,52 € (total para 2). Como alternativa cercana tienes la de MundoTour con Volotea, salida 07:40 y vuelta 07:40, por 272,76 €. Si prefieres vuelo directo, hay una de TravelPlus con ITA Airways, ida 07:40 y vuelta 16:20, por 316,55 €. Ninguna agencia dejó de responder en la búsqueda.",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+        "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MQ",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg"
+      ],
+      "es_la_mejor": true,
+      "tokens": 6544,
+      "coste_usd": 0.002439,
+      "tiempo_s": 7.35,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Configuración de las herramientas de calidad de código del proyecto (no es un paquete instalable).
+# ruff comprueba el estilo y errores comunes (linter) y da formato al código (formateador).
+#   ruff check .           -> busca problemas
+#   ruff check . --fix     -> arregla los que se pueden arreglar solos
+#   ruff format .          -> da formato a todo el código
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+# E/W: estilo (PEP 8) · F: errores (imports o variables sin usar, nombres no definidos)
+# I: orden de los imports · B: errores habituales (bugbear) · UP: sintaxis moderna de Python
+select = ["E", "W", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "mercado_comun"]

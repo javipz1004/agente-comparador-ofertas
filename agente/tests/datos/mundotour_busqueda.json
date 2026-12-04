@@ -1,0 +1,122 @@
+[
+ {
+  "codigo": "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+  "compania": "Ryanair",
+  "ruta": "Madrid-Roma",
+  "ida_fecha": "10/03/2027",
+  "ida_hora": "11:35",
+  "vuelta_fecha": "14/03/2027",
+  "vuelta_hora": "18:45",
+  "directo": false,
+  "num_pasajeros": 2,
+  "importe_centimos": 42064
+ },
+ {
+  "codigo": "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MQ",
+  "compania": "Volotea",
+  "ruta": "Madrid-Roma",
+  "ida_fecha": "10/03/2027",
+  "ida_hora": "07:40",
+  "vuelta_fecha": "14/03/2027",
+  "vuelta_hora": "07:40",
+  "directo": false,
+  "num_pasajeros": 2,
+  "importe_centimos": 27276
+ },
+ {
+  "codigo": "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg",
+  "compania": "Volotea",
+  "ruta": "Madrid-Roma",
+  "ida_fecha": "10/03/2027",
+  "ida_hora": "13:50",
+  "vuelta_fecha": "14/03/2027",
+  "vuelta_hora": "07:40",
+  "directo": false,
+  "num_pasajeros": 2,
+  "importe_centimos": 43392
+ },
+ {
+  "codigo": "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mw",
+  "compania": "Volotea",
+  "ruta": "Madrid-Roma",
+  "ida_fecha": "10/03/2027",
+  "ida_hora": "07:40",
+  "vuelta_fecha": "14/03/2027",
+  "vuelta_hora": "07:40",
+  "directo": false,
+  "num_pasajeros": 2,
+  "importe_centimos": 46864
+ },
+ {
+  "codigo": "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8NA",
+  "compania": "Ryanair",
+  "ruta": "Madrid-Roma",
+  "ida_fecha": "10/03/2027",
+  "ida_hora": "11:35",
+  "vuelta_fecha": "14/03/2027",
+  "vuelta_hora": "11:35",
+  "directo": false,
+  "num_pasajeros": 2,
+  "importe_centimos": 37164
+ },
+ {
+  "codigo": "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8NQ",
+  "compania": "Vueling",
+  "ruta": "Madrid-Roma",
+  "ida_fecha": "10/03/2027",
+  "ida_hora": "07:40",
+  "vuelta_fecha": "14/03/2027",
+  "vuelta_hora": "21:05",
+  "directo": true,
+  "num_pasajeros": 2,
+  "importe_centimos": 48498
+ },
+ {
+  "codigo": "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Ng",
+  "compania": "ITA Airways",
+  "ruta": "Madrid-Roma",
+  "ida_fecha": "10/03/2027",
+  "ida_hora": "21:05",
+  "vuelta_fecha": "14/03/2027",
+  "vuelta_hora": "16:20",
+  "directo": true,
+  "num_pasajeros": 2,
+  "importe_centimos": 45910
+ },
+ {
+  "codigo": "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Nw",
+  "compania": "Vueling",
+  "ruta": "Madrid-Nápoles",
+  "ida_fecha": "10/03/2027",
+  "ida_hora": "11:35",
+  "vuelta_fecha": "14/03/2027",
+  "vuelta_hora": "11:35",
+  "directo": true,
+  "num_pasajeros": 2,
+  "importe_centimos": 46624
+ },
+ {
+  "codigo": "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8OA",
+  "compania": "Vueling",
+  "ruta": "Madrid-Roma",
+  "ida_fecha": "12/03/2027",
+  "ida_hora": "18:45",
+  "vuelta_fecha": "16/03/2027",
+  "vuelta_hora": "09:10",
+  "directo": false,
+  "num_pasajeros": 2,
+  "importe_centimos": 34294
+ },
+ {
+  "codigo": "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8OQ",
+  "compania": "Vueling",
+  "ruta": "Madrid-Nápoles",
+  "ida_fecha": "10/03/2027",
+  "ida_hora": "13:50",
+  "vuelta_fecha": "14/03/2027",
+  "vuelta_hora": "11:35",
+  "directo": false,
+  "num_pasajeros": 2,
+  "importe_centimos": 39676
+ }
+]

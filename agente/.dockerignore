@@ -1,0 +1,8 @@
+# Lo que no entra en la imagen del agente. Sobre todo el .env: los secretos llegan como variables de entorno.
+.env
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+tests
+evaluacion

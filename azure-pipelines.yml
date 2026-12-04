@@ -1,0 +1,204 @@
+# Pipeline de AgenteComparadorDeOfertas: Cambios → Test → Build → Evaluate → Deploy
+#
+# - Cambios detecta si el commit toca código (agente/, agencias/, dependencias; los .md no cuentan).
+# - Test, Build y Evaluate solo se ejecutan si cambia el código: un cambio solo de infraestructura
+#   (Terraform) no vuelve a pasar los mismos tests ni la evaluación con el modelo (que cuesta dinero).
+# - Deploy se ejecuta siempre que lo anterior no haya fallado: con imágenes nuevas si ha cambiado el código,
+#   o con las que ya están desplegadas si solo ha cambiado la infraestructura.
+#
+# Requisitos (ver docs/04_despliegue_en_azure.md, «Pipeline»):
+# - Service connection sc-agente-ofertas (identidad administrada id-pipeline-agente, sin contraseñas).
+# - Variable group agente-ofertas: ACR_NOMBRE, OPENAI_ENDPOINT, EMAIL_ALERTAS y, como secretos,
+#   OPENAI_API_KEY y API_KEY_AGENTE.
+
+trigger:
+  branches:
+    include:
+      - develop
+      - main
+  paths:
+    exclude: # cambios que no afectan al despliegue: no lanzan el pipeline
+      - docs
+      - interfaz
+      - README.md
+
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  - group: agente-ofertas
+  - name: conexionAzure
+    value: sc-agente-ofertas
+  - name: grupoRecursos
+    value: rg-agente-ofertas
+  - name: versionPython
+    value: '3.13'
+
+stages:
+  # ---------------------------------------------------------------------------------------------
+  - stage: Cambios
+    displayName: Detectar cambios de código
+    jobs:
+      - job: detectar
+        steps:
+          - checkout: self
+            fetchDepth: 2 # el commit actual y el anterior, para compararlos
+          - bash: |
+              if [ "$(Build.Reason)" = "Manual" ]; then
+                echo "Ejecución manual: se trata como cambio de código (pipeline completo)"
+                codigo=true
+              elif ! cambios=$(git diff --name-only HEAD~1 HEAD); then
+                echo "No se puede comparar con el commit anterior: pipeline completo"
+                codigo=true
+              else
+                echo "Archivos cambiados:"; echo "$cambios"
+                # Los .md no cuentan como código (por ejemplo, agente/evaluacion/LEEME.md)
+                if echo "$cambios" | grep -vE '\.md$' | grep -qE '^(agente/|agencias/|requirements-dev\.txt|pyproject\.toml)'; then
+                  codigo=true
+                else
+                  codigo=false
+                fi
+              fi
+              # Nota: se compara con el commit anterior. Con merges --no-ff (feature → develop), el commit de merge
+              # incluye todos los cambios de la rama; si se suben varios commits directos a la vez, solo cuenta el último.
+              echo "¿Cambia el código? $codigo"
+              echo "##vso[task.setvariable variable=codigo;isOutput=true]$codigo"
+            name: cambios
+            displayName: ¿Cambia el código?
+
+  # ---------------------------------------------------------------------------------------------
+  - stage: Test
+    displayName: Tests y ruff
+    dependsOn: Cambios
+    condition: and(succeeded(), eq(dependencies.Cambios.outputs['detectar.cambios.codigo'], 'true'))
+    jobs:
+      - job: test
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: $(versionPython)
+          - bash: |
+              pip install -r requirements-dev.txt -r agente/requirements.txt -r agencias/viajaya/requirements.txt
+            displayName: Instalar dependencias
+          - bash: ruff check .
+            displayName: Ruff
+          - bash: |
+              set -e
+              for d in agencias/mercado_comun agencias/viajaya agencias/travelplus agencias/mundotour agente; do
+                echo "== $d =="
+                (cd "$d" && python -m pytest -q --junitxml="$(Common.TestResultsDirectory)/$(basename $d).xml")
+              done
+            displayName: Pytest (agencias, mercado común y agente)
+          - task: PublishTestResults@2
+            condition: always()
+            inputs:
+              testResultsFiles: $(Common.TestResultsDirectory)/*.xml
+              testRunTitle: Tests
+
+  # ---------------------------------------------------------------------------------------------
+  - stage: Build
+    displayName: Construir imágenes en el ACR
+    dependsOn: [Cambios, Test]
+    condition: and(succeeded(), eq(dependencies.Cambios.outputs['detectar.cambios.codigo'], 'true'))
+    jobs:
+      - job: build
+        steps:
+          - task: AzureCLI@2
+            displayName: az acr build (4 imágenes, etiqueta $(Build.BuildId))
+            inputs:
+              azureSubscription: $(conexionAzure)
+              scriptType: pscore
+              scriptLocation: scriptPath
+              scriptPath: infra/scripts/construir_imagenes.ps1
+              arguments: -Acr $(ACR_NOMBRE) -Tag $(Build.BuildId)
+
+  # ---------------------------------------------------------------------------------------------
+  - stage: Evaluate
+    displayName: Evaluación con el modelo real
+    dependsOn: [Cambios, Build]
+    condition: and(succeeded(), eq(dependencies.Cambios.outputs['detectar.cambios.codigo'], 'true'))
+    jobs:
+      - job: evaluate
+        timeoutInMinutes: 40
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: $(versionPython)
+          - bash: |
+              pip install -r requirements-dev.txt -r agente/requirements.txt -r agencias/viajaya/requirements.txt
+            displayName: Instalar dependencias
+          - bash: |
+              cd agente
+              python -m evaluacion.evaluar --umbral 0.9
+            displayName: 49 casos (falla si acierta menos del 90 %)
+            env: # los secretos del variable group hay que pasarlos explícitamente
+              OPENAI_ENDPOINT: $(OPENAI_ENDPOINT)
+              OPENAI_API_KEY: $(OPENAI_API_KEY)
+              API_KEY_AGENTE: $(API_KEY_AGENTE)
+          - publish: agente/evaluacion/resultados
+            artifact: evaluacion
+            displayName: Guardar los resultados de la evaluación
+            condition: always()
+
+  # ---------------------------------------------------------------------------------------------
+  - stage: Deploy
+    displayName: Desplegar con Terraform
+    dependsOn: [Cambios, Test, Build, Evaluate]
+    # Se ejecuta si nada ha fallado: también cuando Test, Build y Evaluate se han saltado (solo infraestructura)
+    condition: and(not(failed()), not(canceled()))
+    variables:
+      codigo: $[ stageDependencies.Cambios.detectar.outputs['cambios.codigo'] ]
+    jobs:
+      - job: deploy
+        steps:
+          - bash: |
+              if ! command -v terraform >/dev/null; then
+                wget -qO- https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp.gpg
+                echo "deb [signed-by=/usr/share/keyrings/hashicorp.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" \
+                  | sudo tee /etc/apt/sources.list.d/hashicorp.list
+                sudo apt-get update -qq && sudo apt-get install -y -qq terraform
+              fi
+              terraform version
+            displayName: Instalar Terraform
+          - task: AzureCLI@2
+            displayName: terraform plan + apply
+            inputs:
+              azureSubscription: $(conexionAzure)
+              scriptType: bash
+              scriptLocation: inlineScript
+              addSpnToEnvironment: true # da servicePrincipalId, tenantId e idToken para Terraform (OIDC)
+              inlineScript: |
+                set -e
+                az config set extension.use_dynamic_install=yes_without_prompt  # para az containerapp
+
+                # Terraform entra en Azure con la identidad de la service connection, sin contraseñas (OIDC)
+                export ARM_USE_OIDC=true
+                export ARM_CLIENT_ID="$servicePrincipalId"
+                export ARM_TENANT_ID="$tenantId"
+                export ARM_OIDC_TOKEN="$idToken"
+                export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
+
+                # Imágenes: las recién construidas o, si solo cambia la infraestructura, las ya desplegadas
+                if [ "$(codigo)" = "true" ]; then
+                  tag="$(Build.BuildId)"
+                else
+                  imagen=$(az containerapp show -n agente -g $(grupoRecursos) --query "properties.template.containers[0].image" -o tsv)
+                  tag="${imagen##*:}"
+                fi
+                echo "Etiqueta de las imágenes: $tag"
+
+                cd infra/terraform
+                terraform init -input=false
+                terraform plan -input=false -var="imagen_tag=$tag" -out=tfplan
+                terraform apply -input=false tfplan
+
+                url=$(terraform output -raw url_agente)
+                echo "Comprobando $url/health"
+                curl -fsS --retry 12 --retry-delay 10 --retry-all-errors "$url/health"
+            env:
+              TF_VAR_openai_endpoint: $(OPENAI_ENDPOINT)
+              TF_VAR_openai_api_key: $(OPENAI_API_KEY)
+              TF_VAR_api_key_agente: $(API_KEY_AGENTE)
+              TF_VAR_email_alertas: $(EMAIL_ALERTAS)

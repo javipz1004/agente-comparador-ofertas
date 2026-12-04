@@ -1,0 +1,232 @@
+[
+ {
+  "offer_id": "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+  "airline": "Ryanair",
+  "outbound": {
+   "from_city": "Madrid",
+   "to_city": "Roma",
+   "departure": "2027-03-10T11:35:00",
+   "arrival": "2027-03-10T16:09:00",
+   "stops": 1
+  },
+  "inbound": {
+   "from_city": "Roma",
+   "to_city": "Madrid",
+   "departure": "2027-03-14T11:35:00",
+   "arrival": "2027-03-14T14:12:00",
+   "stops": 0
+  },
+  "passengers": 2,
+  "price_per_person": {
+   "amount": 137.78,
+   "currency": "USD"
+  }
+ },
+ {
+  "offer_id": "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MQ",
+  "airline": "Volotea",
+  "outbound": {
+   "from_city": "Madrid",
+   "to_city": "Roma",
+   "departure": "2027-03-10T13:50:00",
+   "arrival": "2027-03-10T15:54:00",
+   "stops": 0
+  },
+  "inbound": {
+   "from_city": "Roma",
+   "to_city": "Madrid",
+   "departure": "2027-03-14T07:40:00",
+   "arrival": "2027-03-14T11:53:00",
+   "stops": 1
+  },
+  "passengers": 2,
+  "price_per_person": {
+   "amount": 155.36,
+   "currency": "USD"
+  }
+ },
+ {
+  "offer_id": "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg",
+  "airline": "ITA Airways",
+  "outbound": {
+   "from_city": "Madrid",
+   "to_city": "Roma",
+   "departure": "2027-03-10T07:40:00",
+   "arrival": "2027-03-10T09:40:00",
+   "stops": 0
+  },
+  "inbound": {
+   "from_city": "Roma",
+   "to_city": "Madrid",
+   "departure": "2027-03-14T16:20:00",
+   "arrival": "2027-03-14T18:46:00",
+   "stops": 0
+  },
+  "passengers": 2,
+  "price_per_person": {
+   "amount": 172.04,
+   "currency": "USD"
+  }
+ },
+ {
+  "offer_id": "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mw",
+  "airline": "Ryanair",
+  "outbound": {
+   "from_city": "Madrid",
+   "to_city": "Roma",
+   "departure": "2027-03-10T11:35:00",
+   "arrival": "2027-03-10T16:09:00",
+   "stops": 1
+  },
+  "inbound": {
+   "from_city": "Roma",
+   "to_city": "Madrid",
+   "departure": "2027-03-14T11:35:00",
+   "arrival": "2027-03-14T14:12:00",
+   "stops": 0
+  },
+  "passengers": 2,
+  "price_per_person": {
+   "amount": 202.46,
+   "currency": "USD"
+  }
+ },
+ {
+  "offer_id": "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8NA",
+  "airline": "Volotea",
+  "outbound": {
+   "from_city": "Madrid",
+   "to_city": "Roma",
+   "departure": "2027-03-10T13:50:00",
+   "arrival": "2027-03-10T15:54:00",
+   "stops": 0
+  },
+  "inbound": {
+   "from_city": "Roma",
+   "to_city": "Madrid",
+   "departure": "2027-03-14T07:40:00",
+   "arrival": "2027-03-14T11:53:00",
+   "stops": 1
+  },
+  "passengers": 2,
+  "price_per_person": {
+   "amount": 210.62,
+   "currency": "USD"
+  }
+ },
+ {
+  "offer_id": "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8NQ",
+  "airline": "ITA Airways",
+  "outbound": {
+   "from_city": "Madrid",
+   "to_city": "Roma",
+   "departure": "2027-03-10T07:40:00",
+   "arrival": "2027-03-10T09:40:00",
+   "stops": 0
+  },
+  "inbound": {
+   "from_city": "Roma",
+   "to_city": "Madrid",
+   "departure": "2027-03-14T16:20:00",
+   "arrival": "2027-03-14T18:46:00",
+   "stops": 0
+  },
+  "passengers": 2,
+  "price_per_person": {
+   "amount": 257.49,
+   "currency": "USD"
+  }
+ },
+ {
+  "offer_id": "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Ng",
+  "airline": "ITA Airways",
+  "outbound": {
+   "from_city": "Madrid",
+   "to_city": "Roma",
+   "departure": "2027-03-10T21:05:00",
+   "arrival": "2027-03-10T23:43:00",
+   "stops": 0
+  },
+  "inbound": {
+   "from_city": "Roma",
+   "to_city": "Madrid",
+   "departure": "2027-03-14T16:20:00",
+   "arrival": "2027-03-14T18:46:00",
+   "stops": 0
+  },
+  "passengers": 2,
+  "price_per_person": {
+   "amount": 313.16,
+   "currency": "USD"
+  }
+ },
+ {
+  "offer_id": "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Nw",
+  "airline": "Air Europa",
+  "outbound": {
+   "from_city": "Madrid",
+   "to_city": "Roma",
+   "departure": "2027-03-12T06:15:00",
+   "arrival": "2027-03-12T08:40:00",
+   "stops": 0
+  },
+  "inbound": {
+   "from_city": "Roma",
+   "to_city": "Madrid",
+   "departure": "2027-03-16T21:05:00",
+   "arrival": "2027-03-16T23:06:00",
+   "stops": 0
+  },
+  "passengers": 2,
+  "price_per_person": {
+   "amount": 206.67,
+   "currency": "USD"
+  }
+ },
+ {
+  "offer_id": "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8OA",
+  "airline": "ITA Airways",
+  "outbound": {
+   "from_city": "Madrid",
+   "to_city": "Roma",
+   "departure": "2027-03-09T13:50:00",
+   "arrival": "2027-03-09T15:53:00",
+   "stops": 0
+  },
+  "inbound": {
+   "from_city": "Roma",
+   "to_city": "Madrid",
+   "departure": "2027-03-13T07:40:00",
+   "arrival": "2027-03-13T09:41:00",
+   "stops": 0
+  },
+  "passengers": 2,
+  "price_per_person": {
+   "amount": 193.32,
+   "currency": "USD"
+  }
+ },
+ {
+  "offer_id": "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8OQ",
+  "airline": "Vueling",
+  "outbound": {
+   "from_city": "Madrid",
+   "to_city": "Nápoles",
+   "departure": "2027-03-10T11:35:00",
+   "arrival": "2027-03-10T14:04:00",
+   "stops": 0
+  },
+  "inbound": {
+   "from_city": "Nápoles",
+   "to_city": "Madrid",
+   "departure": "2027-03-14T13:50:00",
+   "arrival": "2027-03-14T16:30:00",
+   "stops": 0
+  },
+  "passengers": 2,
+  "price_per_person": {
+   "amount": 172.24,
+   "currency": "USD"
+  }
+ }
+]

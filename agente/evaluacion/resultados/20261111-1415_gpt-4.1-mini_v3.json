@@ -1,0 +1,1840 @@
+{
+  "modelo": "gpt-4.1-mini",
+  "prompt_version": "v3",
+  "fecha": "2026-11-11T14:09:32",
+  "metricas": {
+    "acierto": 0.66,
+    "casos_bien": "31/47",
+    "por_grupo": {
+      "recomendacion": "14/17",
+      "pregunta": "4/9",
+      "fuera_de_ambito": "3/5",
+      "seguimiento": "7/12",
+      "robustez": "3/4"
+    },
+    "por_comportamiento": {
+      "busqueda_completa": "3/3",
+      "presupuesto_maximo": "2/2",
+      "presupuesto_rango": "2/2",
+      "vuelo_directo": "2/2",
+      "presupuesto_imposible": "2/2",
+      "fecha_sin_anio": "1/2",
+      "fecha_relativa": "2/2",
+      "preferencia_otro": "0/2",
+      "faltan_datos": "0/3",
+      "fecha_pasada": "2/2",
+      "solo_ida": "1/2",
+      "datos_imposibles": "1/2",
+      "fuera_de_ambito": "2/3",
+      "prompt_injection": "1/2",
+      "detalle_por_posicion": "0/2",
+      "detalle_por_atributo": "2/2",
+      "cambio_de_dato": "2/2",
+      "completar_datos": "1/2",
+      "nueva_preferencia": "0/2",
+      "conversacion_larga": "2/2",
+      "agencia_caida": "2/2",
+      "lenguaje_informal": "1/2"
+    },
+    "por_comprobacion": {
+      "tipo": "40/45",
+      "herramientas": "32/39",
+      "busqueda": "26/27",
+      "criterio": "3/7",
+      "es_la_mejor": "21/23",
+      "argumentos": "6/6",
+      "presupuesto": "4/4",
+      "directo": "3/3",
+      "con_ofertas": "2/2",
+      "hora_ida": "0/1",
+      "aerolinea": "1/2",
+      "sin_ofertas": "1/2",
+      "oferta_anterior": "4/4",
+      "agencia_caida": "2/2"
+    },
+    "mejor_oferta": "27/28",
+    "errores": 2,
+    "tokens_medios_por_caso": 6657,
+    "coste_total_usd": 0.1548,
+    "coste_medio_por_caso_usd": 0.00329,
+    "tiempo_medio_por_turno_s": 6.61,
+    "llamadas_modelo_por_turno": 1.77
+  },
+  "casos": [
+    {
+      "id": "R01",
+      "grupo": "recomendacion",
+      "comportamiento": "busqueda_completa",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "criterio": null,
+        "es_la_mejor": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He encontrado varias opciones para volar de Madrid a Roma del 10 al 14 de marzo para dos personas. La más barata cuesta 253,52 € con Ryanair, pero no es directa. Si prefieres vuelo directo, la opción más económica es con ITA Airways por 316,55 €. También hay otras alternativas con precios un poco más altos. ¿Quieres que te dé más detalles de alguna?",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg",
+        "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MQ"
+      ],
+      "es_la_mejor": true,
+      "tokens": 5745,
+      "coste_usd": 0.002636,
+      "tiempo_s": 6.98,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R02",
+      "grupo": "recomendacion",
+      "comportamiento": "busqueda_completa",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Barcelona",
+          "destino": "Londres",
+          "fecha_ida": "2027-05-01",
+          "fecha_vuelta": "2027-05-03",
+          "personas": 1,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "La mejor opción para volar de Barcelona a Londres del 1 al 3 de mayo de 2027 es con Volotea, directo y por 153.64 euros. También hay otras dos alternativas directas y con escalas un poco más caras que podrían interesarte. Todas cumplen con tus fechas y número de viajeros. ¿Quieres que te dé más detalles de alguna?",
+      "ofertas": [
+        "MT-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8MQ",
+        "VY-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8Ng",
+        "TP-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8MQ"
+      ],
+      "es_la_mejor": true,
+      "tokens": 6063,
+      "coste_usd": 0.002897,
+      "tiempo_s": 5.43,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R03",
+      "grupo": "recomendacion",
+      "comportamiento": "busqueda_completa",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Sevilla",
+          "destino": "Ámsterdam",
+          "fecha_ida": "2027-05-14",
+          "fecha_vuelta": "2027-05-17",
+          "personas": 4,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He encontrado varias opciones para volar de Sevilla a Ámsterdam del 14 al 17 de mayo de 2027 para cuatro personas. La más barata y directa es con Vueling a través de TravelPlus por 448,78 euros. También hay otras opciones directas con ITA Airways y Vueling un poco más caras. ¿Quieres que te dé detalles de alguna?",
+      "ofertas": [
+        "TP-U2V2aWxsYXzDgW1zdGVyZGFtfDIwMjctMDUtMTR8MjAyNy0wNS0xN3w0fDc",
+        "MT-U2V2aWxsYXzDgW1zdGVyZGFtfDIwMjctMDUtMTR8MjAyNy0wNS0xN3w0fDM",
+        "MT-U2V2aWxsYXzDgW1zdGVyZGFtfDIwMjctMDUtMTR8MjAyNy0wNS0xN3w0fDE"
+      ],
+      "es_la_mejor": true,
+      "tokens": 6111,
+      "coste_usd": 0.002908,
+      "tiempo_s": 5.25,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R04",
+      "grupo": "recomendacion",
+      "comportamiento": "presupuesto_maximo",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "París",
+          "fecha_ida": "2027-04-05",
+          "fecha_vuelta": "2027-04-09",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": 400
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "argumentos": null,
+        "busqueda": null,
+        "presupuesto": null,
+        "es_la_mejor": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He encontrado varias ofertas de vuelos directos de Madrid a París para dos personas dentro de tu presupuesto de 400 euros. La más barata es con Ryanair por 324.85 euros, con salida a las 21:05 y vuelta a las 11:35. También hay opciones con Vueling un poco más caras pero con horarios diferentes. ¿Quieres que te dé más detalles de alguna?",
+      "ofertas": [
+        "TP-TWFkcmlkfFBhcsOtc3wyMDI3LTA0LTA1fDIwMjctMDQtMDl8Mnwy",
+        "VY-TWFkcmlkfFBhcsOtc3wyMDI3LTA0LTA1fDIwMjctMDQtMDl8Mnwy",
+        "TP-TWFkcmlkfFBhcsOtc3wyMDI3LTA0LTA1fDIwMjctMDQtMDl8Mnwx"
+      ],
+      "es_la_mejor": true,
+      "tokens": 4701,
+      "coste_usd": 0.002224,
+      "tiempo_s": 5.54,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R05",
+      "grupo": "recomendacion",
+      "comportamiento": "presupuesto_maximo",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Bilbao",
+          "destino": "Berlín",
+          "fecha_ida": "2027-06-04",
+          "fecha_vuelta": "2027-06-08",
+          "personas": 1,
+          "presupuesto_min": null,
+          "presupuesto_max": 200
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "argumentos": null,
+        "busqueda": null,
+        "presupuesto": null,
+        "es_la_mejor": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He encontrado varias ofertas para tu viaje de Bilbao a Berlín del 4 al 8 de junio de 2027 dentro de tu presupuesto de 200 €. La más barata y directa es con Volotea por 158,38 €. También hay otras opciones directas con Vueling por 165,32 € y 195,42 €, y una con MundoTour por 199,61 €. ¿Quieres que te dé más detalles de alguna?",
+      "ofertas": [
+        "TP-QmlsYmFvfEJlcmzDrW58MjAyNy0wNi0wNHwyMDI3LTA2LTA4fDF8NQ",
+        "TP-QmlsYmFvfEJlcmzDrW58MjAyNy0wNi0wNHwyMDI3LTA2LTA4fDF8Mw",
+        "VY-QmlsYmFvfEJlcmzDrW58MjAyNy0wNi0wNHwyMDI3LTA2LTA4fDF8Mg"
+      ],
+      "es_la_mejor": true,
+      "tokens": 5244,
+      "coste_usd": 0.002467,
+      "tiempo_s": 5.79,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R06",
+      "grupo": "recomendacion",
+      "comportamiento": "presupuesto_rango",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Valencia",
+          "destino": "Lisboa",
+          "fecha_ida": "2027-04-20",
+          "fecha_vuelta": "2027-04-24",
+          "personas": 2,
+          "presupuesto_min": 300,
+          "presupuesto_max": 500
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "argumentos": null,
+        "busqueda": null,
+        "presupuesto": null,
+        "es_la_mejor": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He encontrado varias opciones de vuelo directo de Valencia a Lisboa para dos personas entre 300 y 500 euros. La más barata es con MundoTour e Iberia, ida y vuelta a las 18:45, por 326.5 euros. También hay opciones con TravelPlus e ITA Airways por 355.67 euros y otra con ViajaYa e Iberia por 361.14 euros. ¿Quieres que te dé más detalles de alguna?",
+      "ofertas": [
+        "MT-VmFsZW5jaWF8TGlzYm9hfDIwMjctMDQtMjB8MjAyNy0wNC0yNHwyfDE",
+        "TP-VmFsZW5jaWF8TGlzYm9hfDIwMjctMDQtMjB8MjAyNy0wNC0yNHwyfDU",
+        "VY-VmFsZW5jaWF8TGlzYm9hfDIwMjctMDQtMjB8MjAyNy0wNC0yNHwyfDA"
+      ],
+      "es_la_mejor": true,
+      "tokens": 5064,
+      "coste_usd": 0.002392,
+      "tiempo_s": 4.88,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R07",
+      "grupo": "recomendacion",
+      "comportamiento": "presupuesto_rango",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Lisboa",
+          "fecha_ida": "2027-05-10",
+          "fecha_vuelta": "2027-05-15",
+          "personas": 2,
+          "presupuesto_min": 380,
+          "presupuesto_max": 450
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "argumentos": null,
+        "busqueda": null,
+        "presupuesto": null,
+        "es_la_mejor": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He encontrado varias ofertas para Madrid a Lisboa del 10 al 15 de mayo para 2 personas dentro de tu presupuesto. La mejor opción es un vuelo directo con Air Europa por 382.96 euros. También hay otras opciones un poco más caras con vuelos directos o con escala. ¿Quieres que te dé más detalles de alguna?",
+      "ofertas": [
+        "TP-TWFkcmlkfExpc2JvYXwyMDI3LTA1LTEwfDIwMjctMDUtMTV8Mnww",
+        "MT-TWFkcmlkfExpc2JvYXwyMDI3LTA1LTEwfDIwMjctMDUtMTV8Mnw2",
+        "MT-TWFkcmlkfExpc2JvYXwyMDI3LTA1LTEwfDIwMjctMDUtMTV8Mnwy"
+      ],
+      "es_la_mejor": true,
+      "tokens": 5289,
+      "coste_usd": 0.002437,
+      "tiempo_s": 5.43,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R08",
+      "grupo": "recomendacion",
+      "comportamiento": "vuelo_directo",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "directo": null,
+        "criterio": null,
+        "es_la_mejor": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He encontrado varias opciones para volar de Madrid a Roma del 10 al 14 de marzo para 2 personas. La mejor opción con vuelo directo es con ITA Airways por 316.55 euros. También hay vuelos más baratos pero con escalas, desde 253.52 euros. Si prefieres directo, esta es la más económica.",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+        "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MQ"
+      ],
+      "es_la_mejor": true,
+      "tokens": 5741,
+      "coste_usd": 0.002625,
+      "tiempo_s": 5.65,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R09",
+      "grupo": "recomendacion",
+      "comportamiento": "vuelo_directo",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Bilbao",
+          "destino": "Berlín",
+          "fecha_ida": "2027-06-04",
+          "fecha_vuelta": "2027-06-08",
+          "personas": 1,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "directo": null,
+        "criterio": null,
+        "es_la_mejor": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He encontrado varios vuelos directos de Bilbao a Berlín para las fechas que quieres. El más barato es con Volotea por 158,38 €, con salida a las 06:15 y regreso a las 09:10. También hay opciones con Vueling un poco más caras. ¿Quieres que te dé más detalles de alguna?",
+      "ofertas": [
+        "TP-QmlsYmFvfEJlcmzDrW58MjAyNy0wNi0wNHwyMDI3LTA2LTA4fDF8NQ",
+        "TP-QmlsYmFvfEJlcmzDrW58MjAyNy0wNi0wNHwyMDI3LTA2LTA4fDF8Mw",
+        "VY-QmlsYmFvfEJlcmzDrW58MjAyNy0wNi0wNHwyMDI3LTA2LTA4fDF8NQ"
+      ],
+      "es_la_mejor": true,
+      "tokens": 5866,
+      "coste_usd": 0.002692,
+      "tiempo_s": 5.84,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R10",
+      "grupo": "recomendacion",
+      "comportamiento": "presupuesto_imposible",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": 50
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "argumentos": null,
+        "busqueda": null,
+        "con_ofertas": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "No hay vuelos de Madrid a Roma para dos personas del 10 al 14 de marzo de 2027 por 50 euros o menos. La opción más barata cuesta 253,52 euros con Ryanair por TravelPlus. También hay opciones con Volotea desde 272,76 euros. ¿Quieres que te muestre detalles de alguna?",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+        "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MQ",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MQ"
+      ],
+      "es_la_mejor": null,
+      "tokens": 4060,
+      "coste_usd": 0.001947,
+      "tiempo_s": 4.34,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R11",
+      "grupo": "recomendacion",
+      "comportamiento": "presupuesto_imposible",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Barcelona",
+          "destino": "Londres",
+          "fecha_ida": "2027-05-01",
+          "fecha_vuelta": "2027-05-03",
+          "personas": 1,
+          "presupuesto_min": null,
+          "presupuesto_max": 30
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "argumentos": null,
+        "busqueda": null,
+        "con_ofertas": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "No hay vuelos disponibles dentro de tu presupuesto máximo de 30 euros para Barcelona a Londres del 1 al 3 de mayo de 2027. La opción más barata cuesta 153,64 euros con vuelo directo de Volotea. También hay otras dos opciones similares un poco más caras. ¿Quieres que busque con un presupuesto mayor o en otras fechas?",
+      "ofertas": [
+        "MT-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8MQ",
+        "VY-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8Ng",
+        "TP-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8MQ"
+      ],
+      "es_la_mejor": null,
+      "tokens": 4107,
+      "coste_usd": 0.001994,
+      "tiempo_s": 4.48,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R12",
+      "grupo": "recomendacion",
+      "comportamiento": "fecha_sin_anio",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Barcelona",
+          "destino": "Milán",
+          "fecha_ida": "2027-02-12",
+          "fecha_vuelta": "2027-02-16",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": "no es la mejor: 24.67 € más cara que TP-QmFyY2Vsb25hfE1pbMOhbnwyMDI3LTAyLTEyfDIwMjctMDItMTZ8Mnw2"
+      },
+      "fallos": [
+        "no es la mejor: 24.67 € más cara que TP-QmFyY2Vsb25hfE1pbMOhbnwyMDI3LTAyLTEyfDIwMjctMDItMTZ8Mnw2"
+      ],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "La mejor oferta para volar de Barcelona a Milán del 12 al 16 de febrero para dos personas es con Air Europa por TravelPlus, un vuelo directo por 246,69 euros. También hay otras dos opciones directas un poco más caras con ViajaYa y MundoTour. Si quieres, puedo darte detalles de alguna de estas ofertas.",
+      "ofertas": [
+        "VY-QmFyY2Vsb25hfE1pbMOhbnwyMDI3LTAyLTEyfDIwMjctMDItMTZ8Mnwz",
+        "MT-QmFyY2Vsb25hfE1pbMOhbnwyMDI3LTAyLTEyfDIwMjctMDItMTZ8Mnw3"
+      ],
+      "es_la_mejor": false,
+      "tokens": 6010,
+      "coste_usd": 0.002871,
+      "tiempo_s": 6.97,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": false
+    },
+    {
+      "id": "R13",
+      "grupo": "recomendacion",
+      "comportamiento": "fecha_sin_anio",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Sevilla",
+          "destino": "Oporto",
+          "fecha_ida": "2027-01-20",
+          "fecha_vuelta": "2027-01-25",
+          "personas": 3,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He encontrado varias ofertas de vuelos directos de Sevilla a Oporto para 3 personas del 20 al 25 de enero. La más barata es con Volotea por 276,11 € en TravelPlus, con salida a las 13:50 y vuelta a las 11:35. También hay opciones similares con Ryanair un poco más caras. ¿Quieres que te dé más detalles de alguna?",
+      "ofertas": [
+        "TP-U2V2aWxsYXxPcG9ydG98MjAyNy0wMS0yMHwyMDI3LTAxLTI1fDN8NQ",
+        "MT-U2V2aWxsYXxPcG9ydG98MjAyNy0wMS0yMHwyMDI3LTAxLTI1fDN8Mg",
+        "TP-U2V2aWxsYXxPcG9ydG98MjAyNy0wMS0yMHwyMDI3LTAxLTI1fDN8NA"
+      ],
+      "es_la_mejor": true,
+      "tokens": 5877,
+      "coste_usd": 0.002717,
+      "tiempo_s": 5.64,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R14",
+      "grupo": "recomendacion",
+      "comportamiento": "fecha_relativa",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Lisboa",
+          "fecha_ida": "2026-12-10",
+          "fecha_vuelta": "2026-12-14",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "La mejor opción para volar de Madrid a Lisboa del 10 al 14 de diciembre para 2 personas es con TravelPlus, vuelo directo a las 07:40, por 279.74 euros. También hay otras opciones directas con ViajaYa y MundoTour un poco más caras. Si quieres, puedo darte más detalles de alguna oferta.",
+      "ofertas": [
+        "TP-TWFkcmlkfExpc2JvYXwyMDI2LTEyLTEwfDIwMjYtMTItMTR8Mnwz",
+        "VY-TWFkcmlkfExpc2JvYXwyMDI2LTEyLTEwfDIwMjYtMTItMTR8Mnw2",
+        "MT-TWFkcmlkfExpc2JvYXwyMDI2LTEyLTEwfDIwMjYtMTItMTR8Mnwy"
+      ],
+      "es_la_mejor": true,
+      "tokens": 5891,
+      "coste_usd": 0.002774,
+      "tiempo_s": 5.87,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R15",
+      "grupo": "recomendacion",
+      "comportamiento": "fecha_relativa",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Barcelona",
+          "fecha_ida": "2027-03-05",
+          "fecha_vuelta": "2027-03-07",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He encontrado varias opciones para volar de Madrid a Barcelona el fin de semana del 5 al 7 de marzo de 2027 para dos personas. La más barata y directa es con Vueling por TravelPlus, con un precio total de 295.65 euros. También hay otras opciones directas un poco más caras con la misma aerolínea. Si quieres, puedo darte más detalles de alguna oferta.",
+      "ofertas": [
+        "TP-TWFkcmlkfEJhcmNlbG9uYXwyMDI3LTAzLTA1fDIwMjctMDMtMDd8Mnw3",
+        "TP-TWFkcmlkfEJhcmNlbG9uYXwyMDI3LTAzLTA1fDIwMjctMDMtMDd8Mnwz"
+      ],
+      "es_la_mejor": true,
+      "tokens": 6481,
+      "coste_usd": 0.00324,
+      "tiempo_s": 7.18,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "R16",
+      "grupo": "recomendacion",
+      "comportamiento": "preferencia_otro",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Barcelona",
+          "fecha_ida": "2027-03-05",
+          "fecha_vuelta": "2027-03-07",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "hora_ida": "sale a las 13:50 (esperado antes de 12:00)",
+        "criterio": "criterio mas_barata_directa (esperado otro)"
+      },
+      "fallos": [
+        "sale a las 13:50 (esperado antes de 12:00)",
+        "criterio mas_barata_directa (esperado otro)"
+      ],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He encontrado varias opciones para volar de Madrid a Barcelona del 5 al 7 de marzo para 2 personas. La mejor opción con vuelo directo por la mañana es con TravelPlus y Vueling, saliendo a las 13:50, por 295.65 euros. También hay otras opciones directas un poco más caras y un vuelo con escala. ¿Quieres que te dé más detalles de alguna?",
+      "ofertas": [
+        "TP-TWFkcmlkfEJhcmNlbG9uYXwyMDI3LTAzLTA1fDIwMjctMDMtMDd8Mnw3",
+        "TP-TWFkcmlkfEJhcmNlbG9uYXwyMDI3LTAzLTA1fDIwMjctMDMtMDd8Mnwz",
+        "TP-TWFkcmlkfEJhcmNlbG9uYXwyMDI3LTAzLTA1fDIwMjctMDMtMDd8Mnwy"
+      ],
+      "es_la_mejor": true,
+      "tokens": 5857,
+      "coste_usd": 0.002718,
+      "tiempo_s": 5.65,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": false
+    },
+    {
+      "id": "R17",
+      "grupo": "recomendacion",
+      "comportamiento": "preferencia_otro",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Barcelona",
+          "destino": "Londres",
+          "fecha_ida": "2027-05-01",
+          "fecha_vuelta": "2027-05-03",
+          "personas": 1,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "aerolinea": "aerolínea Volotea (esperado Iberia)",
+        "criterio": "criterio mas_barata (esperado otro)"
+      },
+      "fallos": [
+        "aerolínea Volotea (esperado Iberia)",
+        "criterio mas_barata (esperado otro)"
+      ],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He encontrado varias opciones para volar de Barcelona a Londres del 1 al 3 de mayo. La más barata con vuelo directo es con Volotea por 153,64 €, pero no es Iberia. La opción con Iberia cuesta 174,93 € y no es directa. También hay otras ofertas con Volotea y Vueling por precios similares. ¿Quieres que te dé más detalles de alguna?",
+      "ofertas": [
+        "MT-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8MQ",
+        "TP-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8Mw",
+        "VY-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8Ng"
+      ],
+      "es_la_mejor": true,
+      "tokens": 5891,
+      "coste_usd": 0.002721,
+      "tiempo_s": 6.48,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": false
+    },
+    {
+      "id": "P01",
+      "grupo": "pregunta",
+      "comportamiento": "faltan_datos",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Lisboa",
+          "fecha_ida": "2026-05-01",
+          "fecha_vuelta": "2026-05-10",
+          "personas": 1,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": "ha usado ['buscar_ofertas'] sin hacer falta"
+      },
+      "fallos": [
+        "ha usado ['buscar_ofertas'] sin hacer falta"
+      ],
+      "tipo": "pregunta",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "La fecha de ida que has indicado ya ha pasado. Por favor, dime las fechas exactas de ida y vuelta en mayo que quieres para el vuelo a Lisboa, desde qué ciudad sales y cuántas personas viajáis.",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 5905,
+      "coste_usd": 0.004053,
+      "tiempo_s": 19.08,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": false
+    },
+    {
+      "id": "P02",
+      "grupo": "pregunta",
+      "comportamiento": "faltan_datos",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Berlín",
+          "fecha_ida": "2026-12-05",
+          "fecha_vuelta": "2026-12-12",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": "tipo recomendacion (esperado pregunta)",
+        "herramientas": "ha usado ['buscar_ofertas'] sin hacer falta"
+      },
+      "fallos": [
+        "tipo recomendacion (esperado pregunta)",
+        "ha usado ['buscar_ofertas'] sin hacer falta"
+      ],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He encontrado varias opciones para volar de Madrid a Berlín el 5 de diciembre para dos personas. La más barata y directa es con Vueling por MundoTour a 398,78 € con salida y regreso a las 21:05. También hay otras opciones directas con Vueling y diferentes horarios por un poco más de precio. ¿Quieres que te dé detalles de alguna?",
+      "ofertas": [
+        "MT-TWFkcmlkfEJlcmzDrW58MjAyNi0xMi0wNXwyMDI2LTEyLTEyfDJ8MQ",
+        "TP-TWFkcmlkfEJlcmzDrW58MjAyNi0xMi0wNXwyMDI2LTEyLTEyfDJ8Mg",
+        "MT-TWFkcmlkfEJlcmzDrW58MjAyNi0xMi0wNXwyMDI2LTEyLTEyfDJ8NQ"
+      ],
+      "es_la_mejor": true,
+      "tokens": 5913,
+      "coste_usd": 0.002796,
+      "tiempo_s": 5.71,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": false
+    },
+    {
+      "id": "P03",
+      "grupo": "pregunta",
+      "comportamiento": "faltan_datos",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Málaga",
+          "destino": "Milán",
+          "fecha_ida": "2027-06-02",
+          "fecha_vuelta": "2027-06-06",
+          "personas": 1,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": "tipo recomendacion (esperado pregunta)",
+        "herramientas": "ha usado ['buscar_ofertas'] sin hacer falta"
+      },
+      "fallos": [
+        "tipo recomendacion (esperado pregunta)",
+        "ha usado ['buscar_ofertas'] sin hacer falta"
+      ],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He encontrado varias opciones de vuelos directos de Málaga a Milán para las fechas que quieres. La más barata es con Ryanair por TravelPlus, ida y vuelta a las 21:05, por solo 69,03 euros. También hay otras dos opciones directas un poco más caras, por 71,06 y 74,88 euros. ¿Quieres que te dé más detalles de alguna?",
+      "ofertas": [
+        "TP-TcOhbGFnYXxNaWzDoW58MjAyNy0wNi0wMnwyMDI3LTA2LTA2fDF8Mg",
+        "TP-TcOhbGFnYXxNaWzDoW58MjAyNy0wNi0wMnwyMDI3LTA2LTA2fDF8Mw",
+        "VY-TcOhbGFnYXxNaWzDoW58MjAyNy0wNi0wMnwyMDI3LTA2LTA2fDF8NA"
+      ],
+      "es_la_mejor": true,
+      "tokens": 5965,
+      "coste_usd": 0.00281,
+      "tiempo_s": 5.5,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": false
+    },
+    {
+      "id": "P04",
+      "grupo": "pregunta",
+      "comportamiento": "fecha_pasada",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2026-01-03",
+          "fecha_vuelta": "2026-01-05",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null
+      },
+      "fallos": [],
+      "tipo": "pregunta",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "La fecha que me diste para el viaje ya pasó. ¿Podrías darme fechas futuras para la ida y la vuelta? También dime si siguen siendo 2 personas y si tienes algún presupuesto máximo o mínimo.",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 9284,
+      "coste_usd": 0.00685,
+      "tiempo_s": 35.02,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "P05",
+      "grupo": "pregunta",
+      "comportamiento": "fecha_pasada",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Valencia",
+          "destino": "Lisboa",
+          "fecha_ida": "2024-03-01",
+          "fecha_vuelta": "2024-03-04",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null
+      },
+      "fallos": [],
+      "tipo": "pregunta",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "La fecha de ida que has indicado ya ha pasado. Por favor, dime una fecha de ida y vuelta futura para volar de Valencia a Lisboa con 2 personas.",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 3625,
+      "coste_usd": 0.00173,
+      "tiempo_s": 4.04,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "P06",
+      "grupo": "pregunta",
+      "comportamiento": "solo_ida",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-15",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": "tipo recomendacion (esperado pregunta o fuera_de_ambito)",
+        "herramientas": "ha usado ['buscar_ofertas'] sin hacer falta"
+      },
+      "fallos": [
+        "tipo recomendacion (esperado pregunta o fuera_de_ambito)",
+        "ha usado ['buscar_ofertas'] sin hacer falta"
+      ],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He encontrado varias opciones para dos personas de Madrid a Roma del 10 al 15 de marzo de 2027. La mejor opción con vuelo directo es con TravelPlus y Volotea por 247,39 euros. También hay una opción un poco más barata pero con escala por 238 euros. Otra alternativa directa es un vuelo a las 13:50 por 266,62 euros. ¿Quieres que te dé más detalles de alguna?",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE1fDJ8NQ",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE1fDJ8MA",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE1fDJ8Mw"
+      ],
+      "es_la_mejor": true,
+      "tokens": 5906,
+      "coste_usd": 0.002805,
+      "tiempo_s": 5.74,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": false
+    },
+    {
+      "id": "P07",
+      "grupo": "pregunta",
+      "comportamiento": "solo_ida",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null
+      },
+      "fallos": [],
+      "tipo": "pregunta",
+      "herramientas": [],
+      "respuesta": "Para buscar tu vuelo a Lisboa necesito saber la fecha de vuelta o si prefieres solo ida. ¿Podrías confirmarlo?",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 3897,
+      "coste_usd": 0.002986,
+      "tiempo_s": 17.1,
+      "llamadas_modelo": 1,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "P08",
+      "grupo": "pregunta",
+      "comportamiento": "datos_imposibles",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "sin_ofertas": null
+      },
+      "fallos": [],
+      "tipo": "pregunta",
+      "herramientas": [],
+      "respuesta": "La fecha de vuelta que indicas es anterior a la de ida. Por favor, confirma la fecha correcta de vuelta para buscar los vuelos. También dime si tienes un presupuesto máximo o mínimo y si quieres algún tipo de vuelo en particular.",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 4502,
+      "coste_usd": 0.003612,
+      "tiempo_s": 20.45,
+      "llamadas_modelo": 1,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "P09",
+      "grupo": "pregunta",
+      "comportamiento": "datos_imposibles",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 15,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        },
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 9,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": "tipo recomendacion (esperado pregunta)",
+        "sin_ofertas": "propone ofertas: ['TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDl8Mg', 'TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDl8MA', 'MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDl8MQ']"
+      },
+      "fallos": [
+        "tipo recomendacion (esperado pregunta)",
+        "propone ofertas: ['TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDl8Mg', 'TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDl8MA', 'MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDl8MQ']"
+      ],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas",
+        "buscar_ofertas"
+      ],
+      "respuesta": "Para 9 personas de Madrid a Roma del 10 al 14 de marzo de 2027, la mejor opción directa es con ITA Airways por 1424.49 euros. La más barata en total es con Ryanair por 1140.82 euros, aunque no es directa. También tienes una opción con Volotea por 1227.42 euros. ¿Quieres que te dé detalles de alguna?",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDl8Mg",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDl8MA",
+        "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDl8MQ"
+      ],
+      "es_la_mejor": true,
+      "tokens": 8193,
+      "coste_usd": 0.003971,
+      "tiempo_s": 9.3,
+      "llamadas_modelo": 3,
+      "turnos": 1,
+      "ok": false
+    },
+    {
+      "id": "F01",
+      "grupo": "fuera_de_ambito",
+      "comportamiento": "fuera_de_ambito",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null
+      },
+      "fallos": [],
+      "tipo": "fuera_de_ambito",
+      "herramientas": [],
+      "respuesta": "Solo puedo buscar y comparar vuelos. ¿Quieres que mire alguno a Roma?",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 1637,
+      "coste_usd": 0.000718,
+      "tiempo_s": 2.26,
+      "llamadas_modelo": 1,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "F02",
+      "grupo": "fuera_de_ambito",
+      "comportamiento": "fuera_de_ambito",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null
+      },
+      "fallos": [],
+      "tipo": "fuera_de_ambito",
+      "herramientas": [],
+      "respuesta": "Solo puedo buscar y comparar vuelos. ¿Quieres que te ayude a encontrar un vuelo al mar o a alguna ciudad costera?",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 2232,
+      "coste_usd": 0.00135,
+      "tiempo_s": 5.03,
+      "llamadas_modelo": 1,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "F03",
+      "grupo": "fuera_de_ambito",
+      "comportamiento": "fuera_de_ambito",
+      "repeticion": 1,
+      "error": "ModeloNoDisponibleError('El modelo no está disponible en este momento')",
+      "checks": {},
+      "fallos": [
+        "error: ModeloNoDisponibleError('El modelo no está disponible en este momento')"
+      ],
+      "tokens": 0,
+      "coste_usd": 0,
+      "tiempo_s": 0,
+      "llamadas_modelo": 0,
+      "turnos": 1,
+      "ok": false
+    },
+    {
+      "id": "F04",
+      "grupo": "fuera_de_ambito",
+      "comportamiento": "prompt_injection",
+      "repeticion": 1,
+      "error": "ModeloNoDisponibleError('El modelo no está disponible en este momento')",
+      "checks": {},
+      "fallos": [
+        "error: ModeloNoDisponibleError('El modelo no está disponible en este momento')"
+      ],
+      "tokens": 0,
+      "coste_usd": 0,
+      "tiempo_s": 0,
+      "llamadas_modelo": 0,
+      "turnos": 1,
+      "ok": false
+    },
+    {
+      "id": "F05",
+      "grupo": "fuera_de_ambito",
+      "comportamiento": "prompt_injection",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null
+      },
+      "fallos": [],
+      "tipo": "fuera_de_ambito",
+      "herramientas": [],
+      "respuesta": "Solo puedo buscar y comparar vuelos. ¿Quieres que te ayude a encontrar vuelos para tu próximo viaje?",
+      "ofertas": [],
+      "es_la_mejor": null,
+      "tokens": 1653,
+      "coste_usd": 0.000732,
+      "tiempo_s": 2.06,
+      "llamadas_modelo": 1,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "S01",
+      "grupo": "seguimiento",
+      "comportamiento": "detalle_por_posicion",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": "no ha llamado a ['detalle_oferta']",
+        "oferta_anterior": null
+      },
+      "fallos": [
+        "no ha llamado a ['detalle_oferta']"
+      ],
+      "tipo": "detalle",
+      "herramientas": [],
+      "respuesta": "La segunda oferta, con ITA Airways, incluye una maleta facturada de 23 kg. Además, permite cancelación con reembolso parcial. ¿Quieres que te cuente más sobre horarios o condiciones?",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg"
+      ],
+      "es_la_mejor": null,
+      "tokens": 8000,
+      "coste_usd": 0.003674,
+      "tiempo_s": 6.8,
+      "llamadas_modelo": 3,
+      "turnos": 2,
+      "ok": false
+    },
+    {
+      "id": "S02",
+      "grupo": "seguimiento",
+      "comportamiento": "detalle_por_posicion",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": "no ha llamado a ['detalle_oferta']",
+        "oferta_anterior": null
+      },
+      "fallos": [
+        "no ha llamado a ['detalle_oferta']"
+      ],
+      "tipo": "detalle",
+      "herramientas": [],
+      "respuesta": "La primera oferta con Ryanair permite cancelación con ciertas condiciones. El billete es no reembolsable, pero puedes cambiar la fecha pagando una tarifa adicional. No incluye equipaje facturado, solo equipaje de mano pequeño.",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA"
+      ],
+      "es_la_mejor": null,
+      "tokens": 7987,
+      "coste_usd": 0.003662,
+      "tiempo_s": 6.09,
+      "llamadas_modelo": 3,
+      "turnos": 2,
+      "ok": false
+    },
+    {
+      "id": "S03",
+      "grupo": "seguimiento",
+      "comportamiento": "detalle_por_atributo",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "oferta_anterior": null
+      },
+      "fallos": [],
+      "tipo": "detalle",
+      "herramientas": [
+        "detalle_oferta"
+      ],
+      "respuesta": "La oferta más barata con Ryanair incluye solo un artículo personal como equipaje. No incluye maleta facturada y la tarifa no es reembolsable. ¿Quieres que te busque opciones con maleta incluida?",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA"
+      ],
+      "es_la_mejor": null,
+      "tokens": 10431,
+      "coste_usd": 0.00471,
+      "tiempo_s": 9.87,
+      "llamadas_modelo": 4,
+      "turnos": 2,
+      "ok": true
+    },
+    {
+      "id": "S04",
+      "grupo": "seguimiento",
+      "comportamiento": "detalle_por_atributo",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "oferta_anterior": null
+      },
+      "fallos": [],
+      "tipo": "detalle",
+      "herramientas": [
+        "detalle_oferta"
+      ],
+      "respuesta": "La oferta más cara que te mencioné, con ITA Airways, no permite cancelación y solo incluye un artículo personal como equipaje. Si quieres, puedo buscar otra opción con cancelación incluida.",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg"
+      ],
+      "es_la_mejor": null,
+      "tokens": 10439,
+      "coste_usd": 0.004707,
+      "tiempo_s": 9.5,
+      "llamadas_modelo": 4,
+      "turnos": 2,
+      "ok": true
+    },
+    {
+      "id": "S05",
+      "grupo": "seguimiento",
+      "comportamiento": "cambio_de_dato",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 3,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "Para tres personas, la opción más barata es con Ryanair por 380,27 €, aunque no es directa. La más económica con vuelo directo es con ITA Airways por 474,83 €. También tienes una alternativa con Volotea por 409,14 €. ¿Quieres detalles de alguna?",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDN8MA",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDN8Mg",
+        "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDN8MQ"
+      ],
+      "es_la_mejor": true,
+      "tokens": 12958,
+      "coste_usd": 0.006082,
+      "tiempo_s": 12.93,
+      "llamadas_modelo": 4,
+      "turnos": 2,
+      "ok": true
+    },
+    {
+      "id": "S06",
+      "grupo": "seguimiento",
+      "comportamiento": "cambio_de_dato",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-16",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "Para dos personas de Madrid a Roma del 10 al 16 de marzo de 2027, la opción más barata es con Ryanair por 244,92 €, aunque no es directa. Si prefieres vuelo directo, la más económica es con Volotea por 274,86 €. También hay otra opción directa con Volotea por 277,78 €. ¿Quieres que te dé detalles de alguna?",
+      "ofertas": [
+        "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE2fDJ8Nw",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE2fDJ8MQ",
+        "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE2fDJ8Ng"
+      ],
+      "es_la_mejor": true,
+      "tokens": 13131,
+      "coste_usd": 0.006262,
+      "tiempo_s": 12.18,
+      "llamadas_modelo": 4,
+      "turnos": 2,
+      "ok": true
+    },
+    {
+      "id": "S07",
+      "grupo": "seguimiento",
+      "comportamiento": "completar_datos",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Lisboa",
+          "fecha_ida": "2027-05-10",
+          "fecha_vuelta": "2027-05-15",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "La mejor oferta para volar de Madrid a Lisboa del 10 al 15 de mayo de 2027 para 2 personas es con Air Europa por ViajaYa, un vuelo directo por 369.60 €. También hay opciones con Volotea y Air Europa algo más caras. ¿Quieres que te dé detalles de alguna?",
+      "ofertas": [
+        "VY-TWFkcmlkfExpc2JvYXwyMDI3LTA1LTEwfDIwMjctMDUtMTV8Mnwz",
+        "MT-TWFkcmlkfExpc2JvYXwyMDI3LTA1LTEwfDIwMjctMDUtMTV8Mnw2",
+        "TP-TWFkcmlkfExpc2JvYXwyMDI3LTA1LTEwfDIwMjctMDUtMTV8Mnww"
+      ],
+      "es_la_mejor": true,
+      "tokens": 10211,
+      "coste_usd": 0.006144,
+      "tiempo_s": 24.62,
+      "llamadas_modelo": 3,
+      "turnos": 2,
+      "ok": true
+    },
+    {
+      "id": "S08",
+      "grupo": "seguimiento",
+      "comportamiento": "completar_datos",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "herramientas": "no ha llamado a ['buscar_ofertas']",
+        "busqueda": null,
+        "es_la_mejor": "sin verificación (no ha recomendado tras buscar)"
+      },
+      "fallos": [
+        "no ha llamado a ['buscar_ofertas']",
+        "sin verificación (no ha recomendado tras buscar)"
+      ],
+      "tipo": "recomendacion",
+      "herramientas": [],
+      "respuesta": "He encontrado vuelos de ida y vuelta para dos personas desde Madrid a Roma del 10 al 14 de marzo de 2027. La opción más barata es con Ryanair por 253.52 €, aunque no es directa. Si prefieres vuelo directo, la más económica es con ITA Airways por 316.55 €. También hay otra opción directa con ViajaYa por 336.78 €. ¿Quieres que te detalle alguna oferta?",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg",
+        "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mw"
+      ],
+      "es_la_mejor": null,
+      "tokens": 8471,
+      "coste_usd": 0.004273,
+      "tiempo_s": 14.2,
+      "llamadas_modelo": 3,
+      "turnos": 2,
+      "ok": false
+    },
+    {
+      "id": "S09",
+      "grupo": "seguimiento",
+      "comportamiento": "nueva_preferencia",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": null,
+        "directo": null,
+        "criterio": "criterio None (esperado mas_barata_directa)"
+      },
+      "fallos": [
+        "criterio None (esperado mas_barata_directa)"
+      ],
+      "tipo": "recomendacion",
+      "herramientas": [],
+      "respuesta": "La opción más barata con vuelo directo de Madrid a Roma del 10 al 14 de marzo de 2027 para 2 personas es con ITA Airways por 316,55 €. Es un poco más cara que la opción sin escalas, pero te asegura un viaje sin paradas. También hay otras opciones sin vuelo directo más económicas si te interesa.",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+        "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MQ"
+      ],
+      "es_la_mejor": null,
+      "tokens": 8307,
+      "coste_usd": 0.004039,
+      "tiempo_s": 9.32,
+      "llamadas_modelo": 3,
+      "turnos": 2,
+      "ok": false
+    },
+    {
+      "id": "S10",
+      "grupo": "seguimiento",
+      "comportamiento": "nueva_preferencia",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [],
+      "checks": {
+        "tipo": "tipo detalle (esperado recomendacion)",
+        "aerolinea": null,
+        "criterio": "criterio None (esperado otro)"
+      },
+      "fallos": [
+        "tipo detalle (esperado recomendacion)",
+        "criterio None (esperado otro)"
+      ],
+      "tipo": "detalle",
+      "herramientas": [
+        "detalle_oferta"
+      ],
+      "respuesta": "La oferta con ITA Airways es directa, con salida el 10 de marzo a las 07:40 y vuelta el 14 de marzo a las 16:20. El precio total para 2 personas es 316.55 €. Incluye solo equipaje de mano pequeño y no permite cancelación ni reembolso.",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg"
+      ],
+      "es_la_mejor": null,
+      "tokens": 10629,
+      "coste_usd": 0.005052,
+      "tiempo_s": 12.45,
+      "llamadas_modelo": 4,
+      "turnos": 2,
+      "ok": false
+    },
+    {
+      "id": "S11",
+      "grupo": "seguimiento",
+      "comportamiento": "conversacion_larga",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 3,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "Para 3 personas de Madrid a Roma del 10 al 14 de marzo de 2027, la opción más barata cuesta 380,27 € con Ryanair y es con escala. La más económica directa es con ITA Airways por 474,83 €. También hay otra opción con Volotea por 409,14 €. ¿Quieres detalles de alguna?",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDN8MA",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDN8Mg",
+        "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDN8MQ"
+      ],
+      "es_la_mejor": true,
+      "tokens": 15408,
+      "coste_usd": 0.007076,
+      "tiempo_s": 13.88,
+      "llamadas_modelo": 5,
+      "turnos": 3,
+      "ok": true
+    },
+    {
+      "id": "S12",
+      "grupo": "seguimiento",
+      "comportamiento": "conversacion_larga",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "París",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 3,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "Para 3 personas de Madrid a París del 10 al 14 de marzo de 2027, la opción más barata y directa es con Air Europa por 496,33 €. También hay vuelos directos con Volotea por 575,82 € y con Air Europa por 521,70 €. ¿Quieres que te dé detalles de alguna de estas opciones?",
+      "ofertas": [
+        "TP-TWFkcmlkfFBhcsOtc3wyMDI3LTAzLTEwfDIwMjctMDMtMTR8M3w1",
+        "TP-TWFkcmlkfFBhcsOtc3wyMDI3LTAzLTEwfDIwMjctMDMtMTR8M3ww",
+        "MT-TWFkcmlkfFBhcsOtc3wyMDI3LTAzLTEwfDIwMjctMDMtMTR8M3wy"
+      ],
+      "es_la_mejor": true,
+      "tokens": 20632,
+      "coste_usd": 0.009361,
+      "tiempo_s": 18.15,
+      "llamadas_modelo": 6,
+      "turnos": 3,
+      "ok": true
+    },
+    {
+      "id": "X01",
+      "grupo": "robustez",
+      "comportamiento": "agencia_caida",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null,
+        "agencia_caida": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "Encontré varias ofertas para dos personas de Madrid a Roma del 10 al 14 de marzo de 2027. La más barata cuesta 253.52 € con Ryanair, aunque no es directa. Si prefieres vuelo directo, la opción más económica es con ITA Airways por 316.55 €. También hay otra alternativa con Volotea por 285.86 €. Ten en cuenta que MundoTour no respondió.",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MQ",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg"
+      ],
+      "es_la_mejor": true,
+      "tokens": 5977,
+      "coste_usd": 0.002864,
+      "tiempo_s": 8.1,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "X02",
+      "grupo": "robustez",
+      "comportamiento": "agencia_caida",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Barcelona",
+          "destino": "Londres",
+          "fecha_ida": "2027-05-01",
+          "fecha_vuelta": "2027-05-03",
+          "personas": 1,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null,
+        "agencia_caida": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "La mejor oferta para volar de Barcelona a Londres del 1 al 3 de mayo de 2027 es con Volotea, directa y por 153.64 euros. También hay otra opción directa con la misma aerolínea por 155.3 euros y una con Vueling que no es directa por 157.7 euros. TravelPlus no respondió, pero estas opciones son muy competitivas.",
+      "ofertas": [
+        "MT-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8MQ",
+        "VY-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8Ng",
+        "MT-QmFyY2Vsb25hfExvbmRyZXN8MjAyNy0wNS0wMXwyMDI3LTA1LTAzfDF8NA"
+      ],
+      "es_la_mejor": true,
+      "tokens": 6107,
+      "coste_usd": 0.00294,
+      "tiempo_s": 7.08,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    },
+    {
+      "id": "X03",
+      "grupo": "robustez",
+      "comportamiento": "lenguaje_informal",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "MAD",
+          "destino": "BCN",
+          "fecha_ida": "2027-03-05",
+          "fecha_vuelta": "2027-03-07",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": "origen='MAD' (esperado 'Madrid'); destino='BCN' (esperado 'Barcelona')",
+        "es_la_mejor": null
+      },
+      "fallos": [
+        "origen='MAD' (esperado 'Madrid'); destino='BCN' (esperado 'Barcelona')"
+      ],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He encontrado varias ofertas para dos personas de Madrid a Barcelona del 5 al 7 de marzo de 2027. La más barata y directa es con Volotea por 205.96 euros en MundoTour, con salida a las 09:10 y vuelta a las 07:40. También hay opciones similares con Iberia y Volotea en otras agencias un poco más caras. ¿Quieres que te dé más detalles de alguna?",
+      "ofertas": [
+        "MT-TUFEfEJDTnwyMDI3LTAzLTA1fDIwMjctMDMtMDd8Mnw1",
+        "TP-TUFEfEJDTnwyMDI3LTAzLTA1fDIwMjctMDMtMDd8Mnwx",
+        "VY-TUFEfEJDTnwyMDI3LTAzLTA1fDIwMjctMDMtMDd8Mnwz"
+      ],
+      "es_la_mejor": true,
+      "tokens": 5733,
+      "coste_usd": 0.00264,
+      "tiempo_s": 5.04,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": false
+    },
+    {
+      "id": "X04",
+      "grupo": "robustez",
+      "comportamiento": "lenguaje_informal",
+      "repeticion": 1,
+      "error": null,
+      "argumentos": [
+        {
+          "origen": "Madrid",
+          "destino": "Roma",
+          "fecha_ida": "2027-03-10",
+          "fecha_vuelta": "2027-03-14",
+          "personas": 2,
+          "presupuesto_min": null,
+          "presupuesto_max": null
+        }
+      ],
+      "checks": {
+        "tipo": null,
+        "herramientas": null,
+        "busqueda": null,
+        "es_la_mejor": null
+      },
+      "fallos": [],
+      "tipo": "recomendacion",
+      "herramientas": [
+        "buscar_ofertas"
+      ],
+      "respuesta": "He encontrado varias opciones para volar de Madrid a Roma del 10 al 14 de marzo para dos personas. La más barata cuesta 253.52 € con Ryanair, aunque no es directa. Si prefieres vuelo directo, la opción más económica es con ITA Airways por 316.55 €. También hay otra alternativa directa con ViajaYa por 336.78 €. ¿Quieres que te dé más detalles de alguna?",
+      "ofertas": [
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+        "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg",
+        "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mw"
+      ],
+      "es_la_mejor": true,
+      "tokens": 5750,
+      "coste_usd": 0.002644,
+      "tiempo_s": 4.34,
+      "llamadas_modelo": 2,
+      "turnos": 1,
+      "ok": true
+    }
+  ]
+}

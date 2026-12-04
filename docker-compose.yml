@@ -1,0 +1,23 @@
+﻿# Los 4 servicios en local, conectados por su nombre como en Azure Container Apps.
+# Sin Docker Desktop, con Rancher Desktop (motor containerd): nerdctl compose up --build
+# (con Docker: docker compose up --build). Necesita agente/.env con las claves. Parar: nerdctl compose down
+# Agente: http://localhost:8000/docs · agencias en 8001, 8002 y 8003.
+services:
+  viajaya:
+    build: { context: ./agencias, dockerfile: viajaya/Dockerfile }
+    ports: ["8001:8000"]
+  travelplus:
+    build: { context: ./agencias, dockerfile: travelplus/Dockerfile }
+    ports: ["8002:8000"]
+  mundotour:
+    build: { context: ./agencias, dockerfile: mundotour/Dockerfile }
+    ports: ["8003:8000"]
+  agente:
+    build: ./agente
+    ports: ["8000:8000"]
+    env_file: ./agente/.env
+    environment:
+      URL_VIAJAYA: http://viajaya:8000
+      URL_TRAVELPLUS: http://travelplus:8000
+      URL_MUNDOTOUR: http://mundotour:8000
+    depends_on: [viajaya, travelplus, mundotour]

@@ -1,0 +1,25 @@
+{
+ "offer_id": "TP-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+ "airline": "Ryanair",
+ "outbound": {
+  "from_city": "Madrid",
+  "to_city": "Roma",
+  "departure": "2027-03-10T11:35:00",
+  "arrival": "2027-03-10T16:09:00",
+  "stops": 1
+ },
+ "inbound": {
+  "from_city": "Roma",
+  "to_city": "Madrid",
+  "departure": "2027-03-14T11:35:00",
+  "arrival": "2027-03-14T14:12:00",
+  "stops": 0
+ },
+ "passengers": 2,
+ "price_per_person": {
+  "amount": 137.78,
+  "currency": "USD"
+ },
+ "baggage": "Personal item only",
+ "cancellation_policy": "Non-refundable"
+}

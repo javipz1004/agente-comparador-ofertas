@@ -1,0 +1,18 @@
+{
+ "codigo": "MT-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+ "compania": "Ryanair",
+ "ruta": "Madrid-Roma",
+ "ida_fecha": "10/03/2027",
+ "ida_hora": "11:35",
+ "vuelta_fecha": "14/03/2027",
+ "vuelta_hora": "18:45",
+ "directo": false,
+ "num_pasajeros": 2,
+ "importe_centimos": 42064,
+ "equipaje_incluido": [
+  "mochila",
+  "maleta de cabina",
+  "maleta facturada 20 kg"
+ ],
+ "condiciones_cancelacion": "Reembolso del 80 % hasta 7 días antes"
+}

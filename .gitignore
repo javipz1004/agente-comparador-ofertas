@@ -1,0 +1,33 @@
+# Secretos y configuración local
+.env
+
+# Entornos y cachés de Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Visual Studio
+.vs/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+.ruff_cache/
+*.egg-info/
+.env
+**/.env
+.venv/
+.vs/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.tfstate
+*.tfstate.*
+.terraform/
+terraform.tfvars
+*.auto.tfvars
+*.tfplan
+*.log

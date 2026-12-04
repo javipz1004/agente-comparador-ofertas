@@ -1,0 +1,4 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+# Además necesita el paquete local agencias/mercado_comun (pip install -r requirements-dev.txt desde la raíz;
+# en Docker, el Dockerfile lo copia e instala).

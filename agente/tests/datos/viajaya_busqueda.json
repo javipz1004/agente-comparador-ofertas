@@ -1,0 +1,202 @@
+[
+ {
+  "id": "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MA",
+  "aerolinea": "ITA Airways",
+  "ida": {
+   "origen": "Madrid",
+   "destino": "Roma",
+   "salida": "2027-03-10T21:05:00",
+   "llegada": "2027-03-10T23:43:00",
+   "escalas": 0
+  },
+  "vuelta": {
+   "origen": "Roma",
+   "destino": "Madrid",
+   "salida": "2027-03-14T16:20:00",
+   "llegada": "2027-03-14T18:46:00",
+   "escalas": 0
+  },
+  "pasajeros": 2,
+  "precio_total_eur": 592.58
+ },
+ {
+  "id": "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8MQ",
+  "aerolinea": "Ryanair",
+  "ida": {
+   "origen": "Madrid",
+   "destino": "Roma",
+   "salida": "2027-03-10T11:35:00",
+   "llegada": "2027-03-10T16:09:00",
+   "escalas": 1
+  },
+  "vuelta": {
+   "origen": "Roma",
+   "destino": "Madrid",
+   "salida": "2027-03-14T11:35:00",
+   "llegada": "2027-03-14T14:12:00",
+   "escalas": 0
+  },
+  "pasajeros": 2,
+  "precio_total_eur": 288.96
+ },
+ {
+  "id": "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mg",
+  "aerolinea": "Volotea",
+  "ida": {
+   "origen": "Madrid",
+   "destino": "Roma",
+   "salida": "2027-03-10T07:40:00",
+   "llegada": "2027-03-10T10:01:00",
+   "escalas": 0
+  },
+  "vuelta": {
+   "origen": "Roma",
+   "destino": "Madrid",
+   "salida": "2027-03-14T07:40:00",
+   "llegada": "2027-03-14T11:53:00",
+   "escalas": 1
+  },
+  "pasajeros": 2,
+  "precio_total_eur": 328.18
+ },
+ {
+  "id": "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Mw",
+  "aerolinea": "ITA Airways",
+  "ida": {
+   "origen": "Madrid",
+   "destino": "Roma",
+   "salida": "2027-03-10T07:40:00",
+   "llegada": "2027-03-10T09:40:00",
+   "escalas": 0
+  },
+  "vuelta": {
+   "origen": "Roma",
+   "destino": "Madrid",
+   "salida": "2027-03-14T16:20:00",
+   "llegada": "2027-03-14T18:46:00",
+   "escalas": 0
+  },
+  "pasajeros": 2,
+  "precio_total_eur": 336.78
+ },
+ {
+  "id": "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8NA",
+  "aerolinea": "Ryanair",
+  "ida": {
+   "origen": "Madrid",
+   "destino": "Roma",
+   "salida": "2027-03-10T11:35:00",
+   "llegada": "2027-03-10T16:09:00",
+   "escalas": 1
+  },
+  "vuelta": {
+   "origen": "Roma",
+   "destino": "Madrid",
+   "salida": "2027-03-14T11:35:00",
+   "llegada": "2027-03-14T14:12:00",
+   "escalas": 0
+  },
+  "pasajeros": 2,
+  "precio_total_eur": 345.82
+ },
+ {
+  "id": "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8NQ",
+  "aerolinea": "ITA Airways",
+  "ida": {
+   "origen": "Madrid",
+   "destino": "Roma",
+   "salida": "2027-03-10T21:05:00",
+   "llegada": "2027-03-10T23:43:00",
+   "escalas": 0
+  },
+  "vuelta": {
+   "origen": "Roma",
+   "destino": "Madrid",
+   "salida": "2027-03-14T16:20:00",
+   "llegada": "2027-03-14T18:46:00",
+   "escalas": 0
+  },
+  "pasajeros": 2,
+  "precio_total_eur": 382.18
+ },
+ {
+  "id": "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Ng",
+  "aerolinea": "Ryanair",
+  "ida": {
+   "origen": "Madrid",
+   "destino": "Roma",
+   "salida": "2027-03-10T11:35:00",
+   "llegada": "2027-03-10T16:09:00",
+   "escalas": 1
+  },
+  "vuelta": {
+   "origen": "Roma",
+   "destino": "Madrid",
+   "salida": "2027-03-14T11:35:00",
+   "llegada": "2027-03-14T14:12:00",
+   "escalas": 0
+  },
+  "pasajeros": 2,
+  "precio_total_eur": 407.02
+ },
+ {
+  "id": "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8Nw",
+  "aerolinea": "Vueling",
+  "ida": {
+   "origen": "Madrid",
+   "destino": "Roma",
+   "salida": "2027-03-12T09:10:00",
+   "llegada": "2027-03-12T11:32:00",
+   "escalas": 0
+  },
+  "vuelta": {
+   "origen": "Roma",
+   "destino": "Madrid",
+   "salida": "2027-03-16T09:10:00",
+   "llegada": "2027-03-16T13:38:00",
+   "escalas": 1
+  },
+  "pasajeros": 2,
+  "precio_total_eur": 434.58
+ },
+ {
+  "id": "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8OA",
+  "aerolinea": "Ryanair",
+  "ida": {
+   "origen": "Madrid",
+   "destino": "Pisa",
+   "salida": "2027-03-10T11:35:00",
+   "llegada": "2027-03-10T14:05:00",
+   "escalas": 0
+  },
+  "vuelta": {
+   "origen": "Pisa",
+   "destino": "Madrid",
+   "salida": "2027-03-14T07:40:00",
+   "llegada": "2027-03-14T09:56:00",
+   "escalas": 0
+  },
+  "pasajeros": 2,
+  "precio_total_eur": 367.34
+ },
+ {
+  "id": "VY-TWFkcmlkfFJvbWF8MjAyNy0wMy0xMHwyMDI3LTAzLTE0fDJ8OQ",
+  "aerolinea": "Vueling",
+  "ida": {
+   "origen": "Madrid",
+   "destino": "Nápoles",
+   "salida": "2027-03-10T11:35:00",
+   "llegada": "2027-03-10T14:04:00",
+   "escalas": 0
+  },
+  "vuelta": {
+   "origen": "Nápoles",
+   "destino": "Madrid",
+   "salida": "2027-03-14T13:50:00",
+   "llegada": "2027-03-14T16:30:00",
+   "escalas": 0
+  },
+  "pasajeros": 2,
+  "precio_total_eur": 398.04
+ }
+]

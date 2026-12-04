@@ -1,0 +1,5 @@
+# Herramientas de desarrollo. Instalar desde la raíz del proyecto: pip install -r requirements-dev.txt
+pytest>=8
+ruff>=0.6
+# Mercado simulado común a las tres agencias (paquete local, en modo editable)
+-e ./agencias/mercado_comun
